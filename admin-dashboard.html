@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - CebuInternships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f8fb;
+      color: #151515;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid #e6e8ee;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand span {
+      color: #dc2626;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      border: 1px solid #d8dbe3;
+      background: #fff;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .btn.primary {
+      background: #111827;
+      border-color: #111827;
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 1rem auto;
+      padding: 0 1rem 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.52rem 0.4rem;
+      border-bottom: 1px solid #f1f3f7;
+      vertical-align: middle;
+    }
+
+    th {
+      color: #6b7280;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    select {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 0.33rem 0.42rem;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+
+    .status {
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.16rem 0.55rem;
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      text-transform: capitalize;
+    }
+
+    .muted {
+      color: #6b7280;
+      font-size: 0.8rem;
+    }
+
+    .error-box {
+      display: none;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+      border-radius: 10px;
+      padding: 0.72rem 0.8rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">Cebu<span>Admin</span></div>
+    <div class="actions">
+      <button class="btn" id="refresh-btn">Refresh</button>
+      <button class="btn danger" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-box" class="error-box"></div>
+
+    <section class="stats">
+      <article class="card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value" id="count-users">0</div>
+      </article>
+      <article class="card">
+        <div class="stat-label">Total Jobs</div>
+        <div class="stat-value" id="count-jobs">0</div>
+      </article>
+      <article class="card">
+        <div class="stat-label">Applications</div>
+        <div class="stat-value" id="count-apps">0</div>
+      </article>
+      <article class="card">
+        <div class="stat-label">Companies</div>
+        <div class="stat-value" id="count-companies">0</div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Latest Users</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody id="users-body">
+            <tr>
+              <td colspan="3" class="muted">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Latest Jobs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-body">
+            <tr>
+              <td colspan="4" class="muted">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Recent Applications</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Change Status</th>
+          </tr>
+        </thead>
+        <tbody id="apps-body">
+          <tr>
+            <td colspan="4" class="muted">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module">
+    import { supabase } from './supabase-init.js';
+    import { requireAuth, getUserProfile, logout } from './supabase-auth.js';
+
+    const errorBox = document.getElementById('error-box');
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = 'block';
+    }
+
+    async function guardAdmin() {
+      const user = await requireAuth();
+      const profile = await getUserProfile(user.id);
+      if (!profile || profile.role !== 'admin') {
+        await logout();
+        window.location.href = 'admin-login.html';
+        throw new Error('Not an admin account');
+      }
+      return user;
+    }
+
+    async function loadCounts() {
+      const [usersRes, jobsRes, appsRes, companiesRes] = await Promise.all([
+        supabase.from('users').select('id', { count: 'exact', head: true }),
+        supabase.from('jobs').select('id', { count: 'exact', head: true }),
+        supabase.from('applications').select('id', { count: 'exact', head: true }),
+        supabase.from('companies').select('id', { count: 'exact', head: true })
+      ]);
+
+      document.getElementById('count-users').textContent = usersRes.count || 0;
+      document.getElementById('count-jobs').textContent = jobsRes.count || 0;
+      document.getElementById('count-apps').textContent = appsRes.count || 0;
+      document.getElementById('count-companies').textContent = companiesRes.count || 0;
+    }
+
+    async function loadUsers() {
+      const { data, error } = await supabase
+        .from('users')
+        .select('full_name, email, role')
+        .order('created_at', { ascending: false })
+        .limit(8);
+
+      if (error) throw error;
+
+      const body = document.getElementById('users-body');
+      if (!data || data.length === 0) {
+        body.innerHTML = '<tr><td colspan="3" class="muted">No users found.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = data.map(u =>
+        `<tr><td>${u.full_name || '-'}</td><td>${u.email || '-'}</td><td><span class="status">${u.role || 'student'}</span></td></tr>`
+      ).join('');
+    }
+
+    async function loadJobs() {
+      const { data, error } = await supabase
+        .from('jobs')
+        .select('id, title, company_name, status')
+        .order('created_at', { ascending: false })
+        .limit(8);
+
+      if (error) throw error;
+
+      const body = document.getElementById('jobs-body');
+      if (!data || data.length === 0) {
+        body.innerHTML = '<tr><td colspan="4" class="muted">No jobs found.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = data.map(job => {
+        const nextStatus = job.status === 'closed' ? 'active' : 'closed';
+        const buttonText = job.status === 'closed' ? 'Reopen' : 'Close';
+        return `
+          <tr>
+            <td>${job.title || '-'}</td>
+            <td>${job.company_name || '-'}</td>
+            <td><span class="status">${job.status || 'active'}</span></td>
+            <td><button class="btn primary" data-job-id="${job.id}" data-next-status="${nextStatus}" style="padding:0.32rem 0.5rem;font-size:0.75rem;">${buttonText}</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadApplications() {
+      const { data, error } = await supabase
+        .from('applications')
+        .select('id, status, user_id, job_id')
+        .order('applied_at', { ascending: false })
+        .limit(12);
+
+      if (error) throw error;
+
+      const body = document.getElementById('apps-body');
+      if (!data || data.length === 0) {
+        body.innerHTML = '<tr><td colspan="4" class="muted">No applications found.</td></tr>';
+        return;
+      }
+
+      const userIds = [...new Set(data.map(app => app.user_id).filter(Boolean))];
+      const jobIds = [...new Set(data.map(app => app.job_id).filter(Boolean))];
+
+      let usersById = {};
+      let jobsById = {};
+
+      if (userIds.length > 0) {
+        const { data: usersData, error: usersError } = await supabase
+          .from('users')
+          .select('id, full_name')
+          .in('id', userIds);
+        if (usersError) throw usersError;
+        usersById = Object.fromEntries((usersData || []).map(u => [u.id, u]));
+      }
+
+      if (jobIds.length > 0) {
+        const { data: jobsData, error: jobsError } = await supabase
+          .from('jobs')
+          .select('id, title')
+          .in('id', jobIds);
+        if (jobsError) throw jobsError;
+        jobsById = Object.fromEntries((jobsData || []).map(j => [j.id, j]));
+      }
+
+      body.innerHTML = data.map(app => `
+        <tr>
+          <td>${usersById[app.user_id]?.full_name || 'Unknown'}</td>
+          <td>${jobsById[app.job_id]?.title || 'Unknown Job'}</td>
+          <td><span class="status">${app.status}</span></td>
+          <td>
+            <select data-app-id="${app.id}" data-current="${app.status}">
+              <option value="pending" ${app.status === 'pending' ? 'selected' : ''}>pending</option>
+              <option value="reviewing" ${app.status === 'reviewing' ? 'selected' : ''}>reviewing</option>
+              <option value="shortlisted" ${app.status === 'shortlisted' ? 'selected' : ''}>shortlisted</option>
+              <option value="accepted" ${app.status === 'accepted' ? 'selected' : ''}>accepted</option>
+              <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>rejected</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function refreshAll() {
+      errorBox.style.display = 'none';
+      try {
+        await loadCounts();
+        await Promise.all([loadUsers(), loadJobs(), loadApplications()]);
+      } catch (error) {
+        console.error('Admin dashboard load error:', error);
+        showError('Admin dashboard query failed. Run setup-admin.sql in Supabase and make sure your user role is admin.');
+      }
+    }
+
+    document.getElementById('jobs-body').addEventListener('click', async (event) => {
+      const btn = event.target.closest('button[data-job-id]');
+      if (!btn) return;
+      const jobId = btn.dataset.jobId;
+      const nextStatus = btn.dataset.nextStatus;
+      btn.disabled = true;
+
+      const { error } = await supabase
+        .from('jobs')
+        .update({ status: nextStatus })
+        .eq('id', jobId);
+
+      if (error) {
+        showError(error.message || 'Failed to update job status.');
+        btn.disabled = false;
+        return;
+      }
+
+      await loadJobs();
+      await loadCounts();
+    });
+
+    document.getElementById('apps-body').addEventListener('change', async (event) => {
+      const select = event.target.closest('select[data-app-id]');
+      if (!select) return;
+      const appId = select.dataset.appId;
+      const newStatus = select.value;
+
+      const { error } = await supabase
+        .from('applications')
+        .update({ status: newStatus })
+        .eq('id', appId);
+
+      if (error) {
+        showError(error.message || 'Failed to update application status.');
+        return;
+      }
+
+      await loadApplications();
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', refreshAll);
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await logout();
+      window.location.href = 'admin-login.html';
+    });
+
+    guardAdmin().then(refreshAll).catch((error) => {
+      if (error.message !== 'Not an admin account') {
+        showError('Unable to initialize admin session.');
+      }
+    });
+  </script>
+</body>
+
+</html>

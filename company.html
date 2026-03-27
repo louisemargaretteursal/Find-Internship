@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - CebuInternships</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="design-system.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Company profile page specific styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #c8f135;
+        }
+
+        /* Company page specific elements */
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c8f135, #a8d420);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(200, 241, 53, 0.2);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(200, 241, 53, 0.3);
+        }
+
+        .btn-logout {
+            background: none;
+            border: 1px solid #e5e5e5;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            border-color: #c8f135;
+            background: #fffef0;
+            color: #1a1a1a;
+            transform: translateY(-1px);
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            background: #fafafa;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .breadcrumbs a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .breadcrumbs a:hover {
+            color: #1a1a1a;
+        }
+
+        .breadcrumbs span {
+            color: #cbd5e0;
+            margin: 0 0.5rem;
+        }
+
+        .breadcrumbs span:last-child {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        /* Company Header - Enhanced Hero Design */
+        .company-header {
+            background: linear-gradient(135deg, #fffef5 0%, #fafff0 50%, #ffffff 100%);
+            padding: 4rem 2rem;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #c8f135 0%, #a8d420 50%, #c8f135 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Subtle background pattern */
+        .company-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(200, 241, 53, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+            pointer-events: none;
+        }
+
+        .company-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .company-logo-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            object-fit: contain;
+            background: white;
+            padding: 1.25rem;
+            border: 2px solid #f0f0f0;
+            flex-shrink: 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .company-logo-large::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #c8f135, #a8d420);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .company-logo-large:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(200, 241, 53, 0.2);
+        }
+
+        .company-logo-large:hover::after {
+            opacity: 1;
+        }
+
+        .company-info {
+            flex: 1;
+        }
+
+        .company-industry {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #c8f135 0%, #a8d420 100%);
+            color: #1a1a1a;
+            font-size: 0.875rem;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 8px rgba(200, 241, 53, 0.3);
+        }
+
+        .company-industry::before {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%231a1a1a" stroke-width="2"%3E%3Crect x="2" y="7" width="20" height="14" rx="2"/%3E%3Cpath d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/%3E%3C/svg%3E');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .company-name {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .company-tagline {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        .company-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1rem 1.25rem;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid #f5f5f5;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c8f135, #a8d420);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-item:hover {
+            border-color: #c8f135;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(200, 241, 53, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            background: white;
+            border-bottom: 2px solid #f0f0f0;
+            position: sticky;
+            top: 60px;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tab-nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-button {
+            padding: 1.25rem 2rem;
+            background: none;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        .tab-button.active {
+            color: #1a1a1a;
+            border-bottom-color: #c8f135;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c8f135, #a8d420);
+        }
+
+        /* Main Layout */
+        .company-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        /* Tab Panels */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .company-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0f0f0;
+            transition: box-shadow 0.3s;
+        }
+
+        .content-section:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .company-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .value-list {
+            list-style: none;
+            display: grid;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            padding: 1.25rem;
+            background: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.2s;
+        }
+
+        .value-item:hover {
+            background: #fffef0;
+            border-color: #c8f135;
+            transform: translateX(4px);
+        }
+
+        .value-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #c8f135, #a8d420);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            box-shadow: 0 2px 8px rgba(200, 241, 53, 0.3);
+        }
+
+        .value-text {
+            flex: 1;
+        }
+
+        .value-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .value-description {
+            color: #666;
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        .company-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #cbd5e0;
+            font-size: 2rem;
+            height: 100%;
+        }
+
+        /* Open Positions */
+        .positions-grid {
+            display: grid;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .position-card {
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #c8f135;
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .position-card:hover {
+            border-color: #c8f135;
+            background: white;
+            box-shadow: 0 8px 24px rgba(200, 241, 53, 0.15);
+            transform: translateX(4px);
+        }
+
+        .position-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .position-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .position-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .position-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            color: #666;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .position-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .position-description {
+            color: #555;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .position-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.625rem;
+        }
+
+        .position-tag {
+            background: white;
+            color: #555;
+            padding: 0.375rem 0.875rem;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            border: 1px solid #e5e5e5;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .position-tag:hover {
+            background: #fffef0;
+            border-color: #c8f135;
+            color: #1a1a1a;
+        }
+
+        .save-btn {
+            background: white;
+            border: 1px solid #e5e5e5;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.2s;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .save-btn:hover {
+            transform: scale(1.1);
+            background: #fffef0;
+            border-color: #c8f135;
+        }
+
+        .save-btn.saved {
+            background: #fffef0;
+            border-color: #c8f135;
+            color: #c8f135;
+        }
+
+        /* Contact Tab Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 8px 24px rgba(200, 241, 53, 0.15);
+            border-color: #c8f135;
+            transform: translateY(-4px);
+        }
+
+        .contact-card-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            padding: 0.6rem 0.75rem;
+            background: #fafafa;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .contact-item:hover {
+            background: #fffef0;
+            transform: translateX(2px);
+        }
+
+        .contact-icon {
+            color: #666;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.6875rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.075em;
+            margin-bottom: 0.375rem;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            color: #1a1a1a;
+            font-size: 0.85rem;
+            word-break: break-word;
+            font-weight: 500;
+        }
+
+        .contact-value a {
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-value a:hover {
+            color: #c8f135;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c8f135 0%, #a8d420 100%);
+            color: #1a1a1a;
+            box-shadow: 0 4px 12px rgba(200, 241, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(200, 241, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a1a1a;
+            border: 2px solid #e5e5e5;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            border-color: #c8f135;
+            background: #fffef0;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e5e5e5;
+            color: #1a1a1a;
+        }
+
+        .btn-outline:hover {
+            border-color: #c8f135;
+            background: #fffef0;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .benefit-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            padding: 1.5rem;
+            background: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: white;
+            border-color: #c8f135;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(200, 241, 53, 0.15);
+        }
+
+        .benefit-icon {
+            width: 52px;
+            height: 52px;
+            background: white;
+            border: 2px solid #c8f135;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            background: linear-gradient(135deg, #c8f135, #a8d420);
+            transform: scale(1.1);
+        }
+
+        .benefit-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-size: 1rem;
+        }
+
+        .benefit-description {
+            color: #666;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Loading State */
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e5e5e5 50%, #f0f0f0 75%);
+            background-size: 2000px 100%;
+            animation: shimmer 2s infinite;
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .tab-nav-container {
+                padding: 0 1rem;
+            }
+
+            .tab-button {
+                padding: 1rem 1.5rem;
+                font-size: 0.875rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.875rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .nav-user {
+                gap: 0.75rem;
+                margin-left: 1rem;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .btn-logout {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .breadcrumbs {
+                padding: 0.75rem 1rem;
+                font-size: 0.8125rem;
+            }
+
+            .company-header {
+                padding: 2rem 1rem;
+            }
+
+            .company-header-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .company-logo-large {
+                width: 100px;
+                height: 100px;
+                padding: 1rem;
+            }
+
+            .company-name {
+                font-size: 1.75rem;
+            }
+
+            .company-industry {
+                font-size: 1rem;
+            }
+
+            .company-stats {
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .stat-item {
+                padding: 0.75rem 1rem;
+                min-width: 90px;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .header-actions {
+                justify-content: center;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+                min-width: 200px;
+                justify-content: center;
+            }
+
+            .company-layout {
+                margin: 1.5rem auto;
+                padding: 0 1rem;
+            }
+
+            .content-section {
+                padding: 1.75rem;
+                border-radius: 12px;
+            }
+
+            .section-title {
+                font-size: 1.25rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .position-card {
+                padding: 1.25rem;
+            }
+
+            .position-title {
+                font-size: 1.125rem;
+            }
+
+            .sidebar-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links a {
+                display: none;
+            }
+
+            .nav-links a:first-child {
+                display: block;
+            }
+
+            .company-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-item {
+                min-width: auto;
+            }
+        }
+
+        /* Notification Modal */
+        .notif-modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notif-modal-backdrop.show {
+            display: flex;
+        }
+
+        .notif-modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notif-modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notif-modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .notif-modal-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: #888;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .notif-modal-close:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .notif-modal-body {
+            padding: 1.5rem;
+        }
+
+        .notif-modal-icon {
+            width: 48px;
+            height: 48px;
+            background: #f5fce8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #3a7a00;
+        }
+
+        .notif-modal-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .notif-modal-message {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .notif-modal-time {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .notif-modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notif-modal-btn-secondary {
+            padding: 0.65rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #f5f5f5;
+            color: #555;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .notif-modal-btn-secondary:hover {
+            background: #e5e5e5;
+        }
+
+        .notif-modal-btn-primary {
+            padding: 0.65rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #c8f135;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .notif-modal-btn-primary:hover {
+            background: #b8e125;
+        }
+
+        /* Delete button */
+        .notif-modal-btn-delete {
+            background: #fff0f0;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .notif-modal-btn-delete:hover {
+            background: #b91c1c;
+            color: #fff;
+            border-color: #b91c1c !important;
+        }
+
+        .notif-modal-btn-delete:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Page Loading Overlay */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #f0f0f0;
+            border-top-color: #c8f135;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader-text {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page Loading Overlay -->
+    <div class="page-loader" id="page-loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading company...</div>
+    </div>
+
+    <nav>
+        <a href="company.html" class="logo">Cebu<span>Internships</span></a>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="companies.html" class="active">Jobs</a>
+            <a href="profile.html">Profile</a>
+            <div class="nav-user">
+                <div class="notif-wrap" id="notif-wrap">
+                    <button class="notif-btn" id="notif-btn" title="Notifications">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 19V20H3V19L5 17V11C5 7.9 7.03 5.17 10 4.29V4C10 2.9 10.9 2 12 2C13.1 2 14 2.9 14 4V4.29C16.97 5.17 19 7.9 19 11V17L21 19ZM14 21C14 22.1 13.1 23 12 23C10.9 23 10 22.1 10 21"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-dropdown-header">
+                            <span>Notifications</span>
+                            <button class="notif-mark-all" id="notif-mark-all">Mark all read</button>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <p class="notif-empty-sm">No notifications yet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-avatar" id="user-avatar" title="Your Profile">U</div>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumbs">
+        <a href="dashboard.html">Dashboard</a>
+        <span>&rsaquo;</span>
+        <a href="companies.html">Browse Jobs</a>
+        <span>&rsaquo;</span>
+        <span id="breadcrumb-company">Company Profile</span>
+    </div>
+
+    <div class="company-header">
+        <div class="company-header-content">
+            <div class="company-logo-large" id="company-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" width="48" height="48">
+                    <path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 10h2v4H8zm6 0h2v4h-2zM8 18h2v3H8zm6 0h2v3h-2z" />
+                </svg>
+            </div>
+            <div class="company-info">
+                <h1 class="company-name" id="company-name">Loading...</h1>
+                <div class="company-industry" id="company-industry"></div>
+                <p class="company-tagline" id="company-tagline"></p>
+
+                <div class="company-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-size">&mdash;</div>
+                        <div class="stat-label">Company Size</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-industry">&mdash;</div>
+                        <div class="stat-label">Industry</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-location">&mdash;</div>
+                        <div class="stat-label">Location</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-openings">0</div>
+                        <div class="stat-label">Open Positions</div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="window.location.href='companies.html'">
+                        &larr; Back to Jobs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <div class="tab-nav-container">
+            <button class="tab-button active" onclick="switchTab('about')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                About
+            </button>
+            <button class="tab-button" onclick="switchTab('positions')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                </svg>
+                Open Positions <span id="tab-positions-count"
+                    style="background:#c8f135;padding:0.125rem 0.5rem;border-radius:12px;font-size:0.75rem;margin-left:0.5rem;font-weight:700;">0</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('gallery')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                </svg>
+                Gallery
+            </button>
+            <button class="tab-button" onclick="switchTab('contact')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.07-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                Contact
+            </button>
+        </div>
+    </div>
+
+    <div class="company-layout">
+        <!-- About Tab -->
+        <div id="tab-about" class="tab-panel active">
+            <section class="content-section">
+                <h2 class="section-title">About <span id="about-company-name">This Company</span></h2>
+                <div class="company-description" id="company-description">
+                    <div class="loading-skeleton" style="height: 80px; margin-bottom: 1rem;"></div>
+                </div>
+                <h3 class="section-subtitle">Our Mission</h3>
+                <p class="company-description" id="company-mission">
+                <div class="loading-skeleton" style="height: 40px;"></div>
+                </p>
+                <h3 class="section-subtitle">Our Core Values</h3>
+                <ul class="value-list" id="company-values">
+                    <div class="loading-skeleton" style="height: 60px;"></div>
+                </ul>
+            </section>
+
+            <!-- Why Join Us Section -->
+            <section class="content-section">
+                <h2 class="section-title">Why Join Us</h2>
+                <div class="benefits-grid" id="benefits-grid"></div>
+            </section>
+        </div>
+
+        <!-- Positions Tab -->
+        <div id="tab-positions" class="tab-panel">
+            <section class="content-section">
+                <h2 class="section-title">Open Positions at <span id="positions-company-name">This Company</span> (<span
+                        id="positions-count">0</span>)</h2>
+                <div class="positions-grid" id="positions-grid">
+                    <div class="loading-skeleton" style="height: 200px;"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Tab -->
+        <div id="tab-gallery" class="tab-panel">
+            <section class="content-section">
+                <h2 class="section-title">Our Office</h2>
+                <div class="company-gallery" id="office-gallery">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#718096"
+                                stroke-width="1.5" width="32" height="32">
+                                <path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 10h2v4H8zm6 0h2v4h-2z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#718096"
+                                stroke-width="1.5" width="32" height="32">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#718096"
+                                stroke-width="1.5" width="32" height="32">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#718096"
+                                stroke-width="1.5" width="32" height="32">
+                                <path
+                                    d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Tab -->
+        <div id="tab-contact" class="tab-panel">
+            <section class="content-section">
+                <h2 class="section-title">Get in Touch</h2>
+                <p style="color: #666; font-size: 1rem; margin-bottom: 2rem; line-height: 1.7;">Have questions?
+                    Interested in joining our team? Feel free to reach out to us through any of the channels below.</p>
+
+                <div class="contact-grid">
+                    <div class="contact-card" id="contact-email-card">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: linear-gradient(135deg, #c8f135, #a8d420); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2" width="24" height="24">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.075em; margin-bottom: 0.25rem; font-weight: 600;">
+                                    Email</div>
+                                <div style="color: #1a1a1a; font-size: 1rem; font-weight: 600;"><a href="#"
+                                        id="contact-email" style="color: #1a1a1a; text-decoration: none;">&mdash;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card" id="contact-phone-card">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: linear-gradient(135deg, #c8f135, #a8d420); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2" width="24" height="24">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.4 2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.07-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.075em; margin-bottom: 0.25rem; font-weight: 600;">
+                                    Phone</div>
+                                <div style="color: #1a1a1a; font-size: 1rem; font-weight: 600;" id="contact-phone">
+                                    &mdash;</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card" id="contact-address-card">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: linear-gradient(135deg, #c8f135, #a8d420); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2" width="24" height="24">
+                                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.075em; margin-bottom: 0.25rem; font-weight: 600;">
+                                    Address</div>
+                                <div style="color: #1a1a1a; font-size: 1rem; font-weight: 600;" id="contact-address">
+                                    &mdash;</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card" id="contact-website-card">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div
+                                style="width: 48px; height: 48px; background: linear-gradient(135deg, #c8f135, #a8d420); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2" width="24" height="24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 0.075em; margin-bottom: 0.25rem; font-weight: 600;">
+                                    Website</div>
+                                <div style="color: #1a1a1a; font-size: 1rem; font-weight: 600;"><a href="#"
+                                        target="_blank" id="contact-website"
+                                        style="color: #1a1a1a; text-decoration: none;">&mdash;</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, #fffef5 0%, #fafff0 100%); border-radius: 16px; border: 2px solid #c8f135;">
+                    <h3
+                        style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; color: #1a1a1a; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22"
+                            height="22">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        Ready to Apply?
+                    </h3>
+                    <p style="color: #666; font-size: 0.9375rem; margin-bottom: 1.25rem; line-height: 1.7;">
+                        Browse available positions and apply directly to roles that match your skills and interests.
+                    </p>
+                    <button class="btn btn-primary" onclick="switchTab('positions')"
+                        style="width: 100%; justify-content: center;">
+                        View Open Positions
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module">
+        import { supabase } from './supabase-init.js';
+        import { getCurrentUser } from './supabase-auth.js';
+
+        let currentCompany = null;
+        let companyJobs = [];
+        let savedJobIds = [];
+        let currentUser = null;
+        let galleryPhotos = [];
+
+        const SVG = {
+            building: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M8 10h2v4H8zm6 0h2v4h-2zM8 18h2v3H8zm6 0h2v3h-2z"/></svg>',
+            check: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>',
+            money: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+            book: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+            pin: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" style="vertical-align:middle;margin-right:3px"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+            clock: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" style="vertical-align:middle;margin-right:3px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            bookOn: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+            bookOff: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+            empty: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+        };
+
+        async function loadCompanyProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const companyName = urlParams.get('name');
+            if (!companyName) { window.location.href = 'companies.html'; return; }
+
+            // 1. Try companies table
+            const { data: dbCompany } = await supabase
+                .from('companies').select('*').eq('name', companyName).maybeSingle();
+            if (dbCompany) {
+                currentCompany = dbCompany;
+                renderCompanyProfile();
+                await loadCompanyJobs(companyName, null);
+                await loadGallery(null);
+                return;
+            }
+
+            // 2. Try users table (employer profiles)
+            const { data: emp } = await supabase
+                .from('users')
+                .select('id, full_name, email, photo_url, company_name, company_industry, company_description, company_website, company_phone, company_address, company_size')
+                .eq('role', 'employer')
+                .eq('company_name', companyName)
+                .maybeSingle();
+
+            if (emp) {
+                const fullDesc = emp.company_description || 'We are a growing company looking for talented individuals to join our team.';
+                const sentences = fullDesc.split(/(?<=[.!?])\s+/);
+                const tagline = sentences[0] || 'Join our team';
+                const remainingDesc = sentences.slice(1).join(' ') || fullDesc;
+
+                let locationCity = '';
+                if (emp.company_address) {
+                    const addressParts = emp.company_address.split(',').map(p => p.trim());
+                    locationCity = addressParts.length >= 2 ? addressParts[addressParts.length - 2] : addressParts[0];
+                }
+
+                currentCompany = {
+                    _employerId: emp.id,
+                    name: emp.company_name || emp.full_name,
+                    logo_url: emp.photo_url || null,
+                    industry: emp.company_industry || '',
+                    tagline: tagline,
+                    description: remainingDesc,
+                    mission: '',
+                    values: [],
+                    benefits: [],
+                    size: emp.company_size || '',
+                    location: locationCity,
+                    contact: {
+                        email: emp.email || '',
+                        phone: emp.company_phone || '',
+                        address: emp.company_address || '',
+                        website: emp.company_website || ''
+                    }
+                };
+                renderCompanyProfile();
+                await loadCompanyJobs(companyName, emp.id);
+                await loadGallery(emp.id);
+                return;
+            }
+
+            // 3. Fallback
+            currentCompany = {
+                name: companyName, logo_url: null,
+                industry: '', tagline: 'Join our team',
+                description: 'Company information not available.',
+                mission: '', values: [], benefits: [],
+                size: '', location: '',
+                contact: { email: '', phone: '', address: '', website: '' }
+            };
+            renderCompanyProfile();
+            await loadCompanyJobs(companyName, null);
+            await loadGallery(null);
+        }
+
+        function renderCompanyProfile() {
+            if (!currentCompany) return;
+
+            const logoEl = document.getElementById('company-logo');
+            logoEl.innerHTML = currentCompany.logo_url
+                ? '<img src="' + currentCompany.logo_url + '" alt="' + currentCompany.name + '" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">'
+                : SVG.building;
+
+            document.getElementById('company-name').textContent = currentCompany.name;
+            document.getElementById('company-industry').textContent = currentCompany.industry || 'Company';
+            document.getElementById('company-tagline').textContent = currentCompany.tagline || '';
+            document.getElementById('breadcrumb-company').textContent = currentCompany.name;
+            document.getElementById('about-company-name').textContent = currentCompany.name;
+            document.getElementById('positions-company-name').textContent = currentCompany.name;
+
+            const descEl = document.getElementById('company-description');
+            descEl.innerHTML = '';
+            descEl.textContent = currentCompany.description || 'No additional information available at this time.';
+
+            const missionEl = document.getElementById('company-mission');
+            const missionSubtitle = missionEl.previousElementSibling;
+            if (currentCompany.mission) {
+                missionEl.innerHTML = '';
+                missionEl.textContent = currentCompany.mission;
+                missionEl.style.display = 'block';
+                missionSubtitle.style.display = 'block';
+            } else {
+                missionEl.style.display = 'none';
+                missionSubtitle.style.display = 'none';
+            }
+
+            document.getElementById('stat-size').textContent = currentCompany.size || '—';
+            document.getElementById('stat-industry').textContent = currentCompany.industry || '—';
+            document.getElementById('stat-location').textContent = currentCompany.location || '—';
+
+            const valuesEl = document.getElementById('company-values');
+            const valuesSubtitle = valuesEl.previousElementSibling;
+            if (currentCompany.values && currentCompany.values.length > 0) {
+                valuesEl.innerHTML = currentCompany.values.map(v =>
+                    '<li class="value-item"><div class="value-icon">' + SVG.check + '</div>' +
+                    '<div class="value-text"><div class="value-title">' + v.title + '</div>' +
+                    '<div class="value-description">' + v.description + '</div></div></li>'
+                ).join('');
+                valuesEl.style.display = 'grid';
+                valuesSubtitle.style.display = 'block';
+            } else {
+                valuesEl.style.display = 'none';
+                valuesSubtitle.style.display = 'none';
+            }
+
+            const benefitsEl = document.getElementById('benefits-grid');
+            const benefitsSection = benefitsEl.closest('.content-section');
+            if (currentCompany.benefits && currentCompany.benefits.length > 0) {
+                benefitsEl.innerHTML = currentCompany.benefits.map(b =>
+                    '<div class="benefit-card"><div class="benefit-icon">' + b.icon + '</div>' +
+                    '<div class="benefit-title">' + b.title + '</div>' +
+                    '<div class="benefit-description">' + b.description + '</div></div>'
+                ).join('');
+                benefitsSection.style.display = 'block';
+            } else {
+                benefitsSection.style.display = 'none';
+            }
+
+            const c = currentCompany.contact || {};
+            const emailEl = document.getElementById('contact-email');
+            const emailCard = document.getElementById('contact-email-card');
+            if (c.email) {
+                emailEl.textContent = c.email;
+                emailEl.href = 'mailto:' + c.email;
+                emailCard.style.display = 'block';
+            } else {
+                emailCard.style.display = 'none';
+            }
+
+            const phoneEl = document.getElementById('contact-phone');
+            const phoneCard = document.getElementById('contact-phone-card');
+            if (c.phone) {
+                phoneEl.textContent = c.phone;
+                phoneCard.style.display = 'block';
+            } else {
+                phoneCard.style.display = 'none';
+            }
+
+            const addressEl = document.getElementById('contact-address');
+            const addressCard = document.getElementById('contact-address-card');
+            if (c.address) {
+                addressEl.textContent = c.address;
+                addressCard.style.display = 'block';
+            } else {
+                addressCard.style.display = 'none';
+            }
+
+            const webEl = document.getElementById('contact-website');
+            const webCard = document.getElementById('contact-website-card');
+            if (c.website) {
+                webEl.textContent = c.website;
+                webEl.href = c.website.startsWith('http') ? c.website : 'https://' + c.website;
+                webCard.style.display = 'block';
+            } else {
+                webCard.style.display = 'none';
+            }
+
+            document.title = currentCompany.name + ' - CebuInternships';
+        }
+
+        async function loadCompanyJobs(companyName, employerId) {
+            let dbJobs = null;
+            const { data: byName } = await supabase
+                .from('jobs').select('*').eq('company_name', companyName).eq('status', 'active');
+            if (byName && byName.length > 0) {
+                dbJobs = byName;
+            } else if (employerId) {
+                const { data: byOwner } = await supabase
+                    .from('jobs').select('*').eq('posted_by', employerId).eq('status', 'active');
+                if (byOwner && byOwner.length > 0) dbJobs = byOwner;
+            }
+            companyJobs = dbJobs || [];
+            renderCompanyJobs();
+        }
+
+        async function loadGallery(employerId) {
+            const gallerySection = document.getElementById('office-gallery')?.closest('.content-section');
+
+            if (!employerId) {
+                galleryPhotos = [];
+                if (gallerySection) gallerySection.style.display = 'none';
+                return;
+            }
+
+            const { data } = await supabase
+                .from('company_gallery')
+                .select('*')
+                .eq('employer_id', employerId)
+                .order('display_order', { ascending: true });
+
+            galleryPhotos = data || [];
+
+            if (gallerySection) {
+                if (galleryPhotos.length > 0) {
+                    gallerySection.style.display = 'block';
+                    renderGallery();
+                } else {
+                    gallerySection.style.display = 'none';
+                }
+            }
+        }
+
+        function renderGallery() {
+            const galleryEl = document.getElementById('office-gallery');
+            if (!galleryEl) return;
+
+            if (galleryPhotos.length === 0) {
+                galleryEl.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><p style="font-size:1.05rem;color:#666;margin-bottom:0.5rem;font-weight:600;">No Gallery Photos Yet</p><p style="font-size:0.9rem;color:#999;">This company hasn\'t uploaded any photos yet.</p></div>';
+                return;
+            }
+
+            galleryEl.innerHTML = galleryPhotos.map(function (photo) {
+                return '<div class="gallery-item"><img src="' + photo.photo_url + '" alt="Office photo" /></div>';
+            }).join('');
+        }
+
+        function renderCompanyJobs() {
+            const grid = document.getElementById('positions-grid');
+            const count = document.getElementById('positions-count');
+            const stat = document.getElementById('stat-openings');
+            const tabCount = document.getElementById('tab-positions-count');
+            count.textContent = companyJobs.length;
+            stat.textContent = companyJobs.length;
+            if (tabCount) tabCount.textContent = companyJobs.length;
+
+            if (companyJobs.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + SVG.empty + '</div><p style="font-size:1.05rem;color:#666;margin-bottom:0.5rem;font-weight:600;">No Open Positions Currently</p><p style="font-size:0.9rem;color:#999;">This company doesn\'t have any active job postings at the moment. Check back later for new opportunities!</p></div>';
+                return;
+            }
+
+            grid.innerHTML = companyJobs.map(function (job) {
+                const isSaved = savedJobIds.includes(job.id);
+                const salary = job.salary_range ||
+                    (job.salary_min ? '₱' + job.salary_min.toLocaleString() + ' – ₱' + job.salary_max.toLocaleString() : 'Competitive');
+                const reqs = Array.isArray(job.requirements) ? job.requirements.slice(0, 3) : [];
+                return '<div class="position-card" onclick="window.location.href=\'job-details.html?id=' + job.id + '\'">' +
+                    '<div class="position-header"><div>' +
+                    '<div class="position-title">' + job.title + '</div>' +
+                    '<div class="position-meta">' +
+                    '<span>' + SVG.pin + (job.location || 'Remote') + '</span>' +
+                    '<span>' + SVG.clock + (job.type || 'Full-time') + '</span>' +
+                    '<span style="color:#c8f135;font-weight:700;">₱ ' + salary + '</span>' +
+                    (job.work_setup ? '<span style="background:#fffef0;padding:0.25rem 0.625rem;border-radius:6px;border:1px solid #c8f135;color:#1a1a1a;font-weight:600;">' + job.work_setup + '</span>' : '') +
+                    '</div></div>' +
+                    '<button class="save-btn' + (isSaved ? ' saved' : '') + '" onclick="event.stopPropagation();toggleSaveJob(\'' + job.id + '\',this)" title="' + (isSaved ? 'Remove from saved' : 'Save this job') + '">' +
+                    (isSaved ? SVG.bookOn : SVG.bookOff) + '</button></div>' +
+                    '<div class="position-description">' + (job.description || 'Click to view full details about this position.') + '</div>' +
+                    (reqs.length > 0 ? '<div class="position-tags">' + reqs.map(function (r) { return '<span class="position-tag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>' + r + '</span>'; }).join('') + '</div>' : '') +
+                    '</div>';
+            }).join('');
+        }
+
+        window.toggleSaveJob = async function (jobId, btn) {
+            if (!currentUser) {
+                if (confirm('Sign in to save jobs. Go to login?')) window.location.href = 'login.html';
+                return;
+            }
+            const isSaved = savedJobIds.includes(jobId);
+            if (isSaved) {
+                await supabase.from('saved_jobs').delete().eq('user_id', currentUser.id).eq('job_id', jobId);
+                savedJobIds = savedJobIds.filter(function (id) { return id !== jobId; });
+            } else {
+                await supabase.from('saved_jobs').insert({ user_id: currentUser.id, job_id: jobId });
+                savedJobIds.push(jobId);
+            }
+            renderCompanyJobs();
+        };
+
+        window.switchTab = function (tabName) {
+            document.querySelectorAll('.tab-panel').forEach(function (panel) {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(function (btn) {
+                btn.classList.remove('active');
+            });
+
+            const selectedPanel = document.getElementById('tab-' + tabName);
+            if (selectedPanel) {
+                selectedPanel.classList.add('active');
+            }
+
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.handleLogout = async function () {
+            if (confirm('Are you sure you want to logout?')) {
+                await supabase.auth.signOut();
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        };
+
+        (async function () {
+            currentUser = await getCurrentUser();
+            if (currentUser) {
+                const { data } = await supabase.from('saved_jobs').select('job_id').eq('user_id', currentUser.id);
+                savedJobIds = data ? data.map(function (s) { return s.job_id; }) : [];
+
+                const { data: profile } = await supabase
+                    .from('users')
+                    .select('full_name, photo_url')
+                    .eq('id', currentUser.id)
+                    .single();
+
+                const userAvatarEl = document.getElementById('user-avatar');
+                if (profile && profile.photo_url) {
+                    userAvatarEl.style.backgroundImage = 'url(' + profile.photo_url + ')';
+                    userAvatarEl.textContent = '';
+                } else {
+                    const firstNameInitial = profile && profile.full_name
+                        ? profile.full_name.trim().charAt(0).toUpperCase()
+                        : currentUser.email ? currentUser.email.charAt(0).toUpperCase() : 'U';
+                    userAvatarEl.style.backgroundImage = '';
+                    userAvatarEl.textContent = firstNameInitial;
+                }
+            }
+            await loadCompanyProfile();
+
+            async function loadStudentNotifications(userId) {
+                const { data } = await supabase
+                    .from('notifications')
+                    .select('*')
+                    .eq('user_id', userId)
+                    .order('created_at', { ascending: false })
+                    .limit(20);
+
+                const list = document.getElementById('notif-list');
+                const badge = document.getElementById('notif-badge');
+                if (!list || !badge) return;
+
+                if (!data || data.length === 0) {
+                    list.innerHTML = '<p class="notif-empty-sm">No notifications yet</p>';
+                    badge.style.display = 'none';
+                    return;
+                }
+
+                const unread = data.filter(n => !n.is_read).length;
+                if (unread > 0) {
+                    badge.textContent = unread > 9 ? '9+' : unread;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+
+                const getSvgIcon = (type) => {
+                    const svgs = {
+                        status_update: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+                        new_application: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+                        general: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+                    };
+                    return svgs[type] || svgs.general;
+                };
+
+                list.innerHTML = data.map(n => {
+                    const time = notifTimeAgo(n.created_at);
+                    return `<div class="notif-item${n.is_read ? '' : ' unread'}" data-id="${n.id}" data-type="${n.type || 'general'}" data-title="${n.title || ''}" data-message="${n.message || ''}" data-time="${n.created_at || ''}" data-link="${n.link || ''}" style="cursor: pointer;">
+                        <div class="notif-icon-sm">${getSvgIcon(n.type)}</div>
+                        <div class="notif-content">
+                            <div class="notif-title-sm">${n.title}</div>
+                            <div class="notif-msg-sm">${n.message || ''}</div>
+                            <div class="notif-time-sm">${time}</div>
+                        </div>
+                        ${n.is_read ? '' : '<div class="notif-dot-sm"></div>'}
+                    </div>`;
+                }).join('');
+
+                list.querySelectorAll('.notif-item').forEach(item => {
+                    item.addEventListener('click', async () => {
+                        const notifId = item.dataset.id;
+                        const type = item.dataset.type;
+                        const title = item.dataset.title;
+                        const message = item.dataset.message;
+                        const time = item.dataset.time;
+                        const link = item.dataset.link;
+
+                        await supabase.from('notifications').update({ is_read: true }).eq('id', notifId);
+                        showNotificationModal(type, title, message, time, link);
+                        await loadStudentNotifications(userId);
+                        document.getElementById('notif-wrap')?.classList.remove('open');
+                    });
+                });
+
+                window._loadStudentNotifs = async () => await loadStudentNotifications(userId);
+            }
+
+            function notifTimeAgo(dateStr) {
+                const diff = Date.now() - new Date(dateStr).getTime();
+                const mins = Math.floor(diff / 60000);
+                if (mins < 1) return 'Just now';
+                if (mins < 60) return mins + 'm ago';
+                const hrs = Math.floor(mins / 60);
+                if (hrs < 24) return hrs + 'h ago';
+                return Math.floor(hrs / 24) + 'd ago';
+            }
+
+            function showNotificationModal(type, title, message, time, link) {
+                const getSvgIconLarge = (type) => {
+                    const svgs = {
+                        status_update: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+                        new_application: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+                        general: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+                    };
+                    return svgs[type] || svgs.general;
+                };
+
+                const iconEl = document.getElementById('notif-modal-icon');
+                const titleEl = document.getElementById('notif-modal-title');
+                const messageEl = document.getElementById('notif-modal-message');
+                const timeEl = document.getElementById('notif-modal-time');
+
+                if (iconEl) iconEl.innerHTML = getSvgIconLarge(type);
+                if (titleEl) titleEl.textContent = title;
+                if (messageEl) messageEl.textContent = message;
+                if (timeEl) timeEl.textContent = notifTimeAgo(time);
+
+                const backdrop = document.getElementById('notif-modal-backdrop');
+                if (backdrop) backdrop.classList.add('show');
+            }
+
+            if (currentUser) {
+                await loadStudentNotifications(currentUser.id);
+            }
+
+            setTimeout(() => {
+                const loader = document.getElementById('page-loader');
+                if (loader) loader.classList.add('hidden');
+            }, 100);
+        })();
+
+        // Notification bell toggle
+        document.getElementById('notif-btn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            document.getElementById('notif-wrap').classList.toggle('open');
+        });
+        document.getElementById('notif-dropdown').addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+        document.addEventListener('click', function () {
+            document.getElementById('notif-wrap').classList.remove('open');
+        });
+        document.getElementById('notif-mark-all').addEventListener('click', function () {
+            if (typeof supabase !== 'undefined' && currentUser) {
+                supabase.from('notifications')
+                    .update({ is_read: true })
+                    .eq('user_id', currentUser.id)
+                    .eq('is_read', false)
+                    .then(function () { if (window._loadStudentNotifs) window._loadStudentNotifs(); });
+            }
+        });
+    </script>
+
+    <!-- Notification Detail Modal -->
+    <div id="notif-modal-backdrop" class="notif-modal-backdrop">
+        <div class="notif-modal">
+            <div class="notif-modal-header">
+                <h2>Notification</h2>
+                <button id="notif-modal-close" class="notif-modal-close">&times;</button>
+            </div>
+            <div class="notif-modal-body">
+                <div id="notif-modal-icon" class="notif-modal-icon"></div>
+                <div id="notif-modal-title" class="notif-modal-title"></div>
+                <div id="notif-modal-message" class="notif-modal-message"></div>
+                <div id="notif-modal-time" class="notif-modal-time"></div>
+            </div>
+            <div class="notif-modal-footer">
+                <button id="notif-modal-delete" class="notif-modal-btn-delete">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                    </svg>
+                    Delete
+                </button>
+                <button id="notif-modal-dismiss" class="notif-modal-btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Track which notification is currently open — capture phase ensures
+        // window._currentNotifId is set before the modal opens.
+        document.addEventListener('click', function (e) {
+            const item = e.target.closest('#notif-list .notif-item');
+            if (item && item.dataset.id) {
+                window._currentNotifId = item.dataset.id;
+            }
+        }, true); // capture phase
+
+        function closeNotifModal() {
+            document.getElementById('notif-modal-backdrop')?.classList.remove('show');
+        }
+
+        document.getElementById('notif-modal-close')?.addEventListener('click', closeNotifModal);
+        document.getElementById('notif-modal-dismiss')?.addEventListener('click', closeNotifModal);
+        document.getElementById('notif-modal-backdrop')?.addEventListener('click', function (e) {
+            if (e.target === this) closeNotifModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('notif-modal-backdrop')?.classList.contains('show')) {
+                closeNotifModal();
+            }
+        });
+
+        // Delete notification handler
+        document.getElementById('notif-modal-delete')?.addEventListener('click', async function () {
+            if (!window._currentNotifId) return;
+            if (!confirm('Delete this notification?')) return;
+
+            const btn = this;
+            btn.disabled = true;
+            btn.innerHTML = 'Deleting...';
+
+            try {
+                const { supabase } = await import('./supabase-init.js');
+                const { error } = await supabase
+                    .from('notifications')
+                    .delete()
+                    .eq('id', window._currentNotifId);
+
+                if (error) throw error;
+
+                closeNotifModal();
+                window._currentNotifId = null;
+                if (window._loadStudentNotifs) window._loadStudentNotifs();
+            } catch (err) {
+                alert('Error deleting notification: ' + (err.message || 'Please try again.'));
+                btn.disabled = false;
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg> Delete';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

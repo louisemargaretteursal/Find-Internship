@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Profile CebuInternships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Employer profile specific styles */
+    nav {
+      position: sticky;
+    }
+
+    /* Notification bell (employer) */
+    .notif-wrap {
+      position: relative;
+    }
+
+    .notif-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      position: relative;
+      transition: background 0.2s;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    .notif-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: -80px;
+      width: 320px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      z-index: 300;
+      display: none;
+    }
+
+    .notif-wrap.open .notif-dropdown {
+      display: block;
+    }
+
+    .notif-dropdown-header {
+      padding: 0.875rem 1.1rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-dropdown-header span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .notif-mark-all {
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      color: #888;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .notif-mark-all:hover {
+      color: #1a1a1a;
+    }
+
+    .notif-list {
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      padding: 0.875rem 1.1rem;
+      border-bottom: 1px solid #f5f5f5;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .notif-item:last-child {
+      border-bottom: none;
+    }
+
+    .notif-item.unread {
+      background: #fafff0;
+    }
+
+    .notif-item.unread:hover {
+      background: #f5fce8;
+    }
+
+    .notif-item:hover {
+      background: #f9f9f9;
+    }
+
+    .notif-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #c8f135;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.15rem;
+    }
+
+    .notif-msg {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.5;
+      word-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .notif-time {
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-top: 0.2rem;
+    }
+
+    .notif-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c8f135;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .notif-empty {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: #999;
+      margin: 0;
+    }
+
+    /* ==================== NOTIFICATION DETAIL MODAL ==================== */
+    .notif-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: backdropFadeIn 0.25s ease;
+    }
+
+    @keyframes backdropFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .notif-modal-backdrop.show {
+      display: flex;
+    }
+
+    .notif-modal {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      animation: notifModalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes notifModalSlideUp {
+      from {
+        transform: translateY(30px) scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .notif-modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-modal-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: #1a1a1a;
+    }
+
+    .notif-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+
+    .notif-modal-close:hover {
+      background: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    .notif-modal-body {
+      padding: 1.5rem;
+    }
+
+    .notif-modal-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #f5fce8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .notif-modal-icon-wrap svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .notif-modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .notif-modal-message {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+
+    .notif-modal-time {
+      font-size: 0.8rem;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .notif-modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .notif-modal-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+      border: none;
+    }
+
+    .notif-modal-btn-close {
+      background: #f5f5f5;
+      color: #555;
+    }
+
+    .notif-modal-btn-close:hover {
+      background: #e5e5e5;
+      color: #1a1a1a;
+    }
+
+    .notif-modal-btn-delete {
+      background: #fff0f0;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5 !important;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .notif-modal-btn-delete:hover:not(:disabled) {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #b91c1c !important;
+    }
+
+    .notif-modal-btn-delete:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Onboarding banner */
+    .onboarding-banner {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 1rem 2rem;
+      text-align: center;
+      display: none;
+    }
+
+    .onboarding-banner.show {
+      display: block;
+    }
+
+    .onboarding-banner strong {
+      color: #c8f135;
+    }
+
+    .onboarding-banner p {
+      font-size: 0.9rem;
+    }
+
+    /* Layout */
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    /* Two-col layout */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .identity-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: center;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    .company-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c8f135, #a8d420);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 0 auto;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: filter 0.2s;
+    }
+
+    .logo-wrapper:hover .company-logo {
+      filter: brightness(0.75);
+    }
+
+    .logo-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      gap: 0.15rem;
+    }
+
+    .logo-wrapper:hover .logo-overlay {
+      opacity: 1;
+    }
+
+    .logo-overlay span {
+      font-size: 1.2rem;
+    }
+
+    .logo-overlay small {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 24px;
+      height: 24px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      border: 2px solid #fff;
+      transition: background 0.2s;
+    }
+
+    .logo-wrapper:hover .logo-badge {
+      background: #c8f135;
+      color: #1a1a1a;
+    }
+
+    .logo-uploading .company-logo {
+      filter: brightness(0.6);
+    }
+
+    .logo-uploading .logo-badge {
+      animation: spin 0.8s linear infinite;
+      font-size: 0.75rem;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .company-display-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .company-contact-name {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 0.75rem;
+    }
+
+    .industry-badge {
+      display: inline-block;
+      background: #f5fce8;
+      color: #3a7a00;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* Completeness */
+    .completeness-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .completeness-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.875rem;
+    }
+
+    .prog-bar-wrap {
+      background: #f0f0f0;
+      border-radius: 10px;
+      height: 8px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    .prog-bar {
+      background: #c8f135;
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .prog-label {
+      font-size: 0.82rem;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 0.875rem;
+    }
+
+    .completeness-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .completeness-items li {
+      font-size: 0.78rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .check-done {
+      color: #3a7a00;
+      font-size: 0.7rem;
+      background: #f0fde0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-todo {
+      background: #f0f0f0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Main form area */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Form sections */
+    .form-section {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-icon {
+      font-size: 1.15rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .section-body {
+      padding: 1.5rem;
+    }
+
+    /* Form controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #444;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .optional {
+      font-weight: 400;
+      color: #aaa;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.875rem;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      background: #fafafa;
+      color: #1a1a1a;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #c8f135;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      padding-right: 2.25rem;
+    }
+
+    /* Save bar */
+    .save-bar {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .save-bar-text {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: #c8f135;
+      color: #1a1a1a;
+      padding: 0.7rem 2rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: #d4f548;
+    }
+
+    .btn-primary:disabled {
+      background: #e5e5e5;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: none;
+      border: 1.5px solid #e5e5e5;
+      color: #444;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline:hover {
+      border-color: #c8f135;
+    }
+
+    /* Success modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-modal {
+      background: #c8f135;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-modal:hover {
+      background: #d4f548;
+    }
+
+    /* Gallery styles */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+      border: 2px dashed #e5e5e5;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-item:hover {
+      border-color: #c8f135;
+    }
+
+    .gallery-upload-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      cursor: pointer;
+      color: #999;
+      transition: all 0.2s;
+    }
+
+    .gallery-upload-zone:hover {
+      background: #fffef0;
+      color: #1a1a1a;
+    }
+
+    .gallery-upload-zone span:first-child {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-upload-zone span:last-child {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .gallery-delete-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.95);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .gallery-delete-btn {
+      opacity: 1;
+    }
+
+    .gallery-delete-btn:hover {
+      background: rgba(220, 38, 38, 1);
+      transform: scale(1.1);
+    }
+
+    .gallery-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      background: #fafafa;
+    }
+
+    .gallery-loading::after {
+      content: '↻';
+      font-size: 1.5rem;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .gallery-info {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: #0369a1;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-info svg {
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+
+    /* Page Loading Overlay */
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #f0f0f0;
+      border-top-color: #c8f135;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    .loader-text {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+
+      .notif-modal {
+        border-radius: 20px 20px 0 0;
+        margin-top: auto;
+        max-width: 100%;
+      }
+
+      .notif-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 1.25rem 1rem 3rem;
+      }
+
+      nav {
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page Loading Overlay -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading profile...</div>
+  </div>
+
+  <nav class="employer-nav">
+    <a href="employer-profile.html" class="logo">Cebu<span>Internships</span></a>
+    <div class="nav-links">
+      <a href="employer-dashboard.html">Dashboard</a>
+      <a href="employer-profile.html" class="active">Company Profile</a>
+      <div class="nav-user">
+        <div class="notif-wrap" id="notif-wrap">
+          <button class="notif-btn" id="notif-btn" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:block">
+              <path
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" />
+            </svg>
+            <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-dropdown-header">
+              <span>Notifications</span>
+              <button class="notif-mark-all" id="notif-mark-all">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <p class="notif-empty">No notifications yet</p>
+            </div>
+          </div>
+        </div>
+        <div class="user-avatar" id="user-avatar">E</div>
+        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== NOTIFICATION DETAIL MODAL ==================== -->
+  <div class="notif-modal-backdrop" id="notif-detail-modal">
+    <div class="notif-modal">
+      <div class="notif-modal-header">
+        <h2>Notification Details</h2>
+        <button class="notif-modal-close" id="notif-detail-close" aria-label="Close">&#215;</button>
+      </div>
+      <div class="notif-modal-body">
+        <div class="notif-modal-icon-wrap" id="notif-detail-icon"></div>
+        <div class="notif-modal-title" id="notif-detail-title"></div>
+        <div class="notif-modal-message" id="notif-detail-message"></div>
+        <div class="notif-modal-time" id="notif-detail-time">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" />
+          </svg>
+          <span id="notif-detail-time-text"></span>
+        </div>
+      </div>
+      <div class="notif-modal-footer">
+        <button class="notif-modal-btn notif-modal-btn-delete" id="notif-detail-delete">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+          Delete
+        </button>
+        <button class="notif-modal-btn notif-modal-btn-close" id="notif-detail-dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="onboarding-banner" id="onboarding-banner">
+    <p><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        style="display:inline;vertical-align:middle;margin-right:0.25rem;">
+        <polygon
+          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+        </polygon>
+      </svg> <strong>Welcome to CebuInternships!</strong> Complete your company profile to start posting internship
+      opportunities.</p>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="profile-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="identity-card">
+          <label class="logo-wrapper" id="logo-wrapper" title="Change company logo">
+            <div class="company-logo" id="company-logo-initials">?</div>
+            <div class="logo-overlay">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <small>Change</small>
+            </div>
+            <div class="logo-badge" id="logo-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z">
+                </path>
+              </svg>
+            </div>
+            <input type="file" id="logo-file" accept="image/jpeg,image/png,image/webp" style="display:none" />
+          </label>
+          <div class="company-display-name" id="sidebar-company-name">Your Company</div>
+          <div class="company-contact-name" id="sidebar-contact-name">Loading...</div>
+          <span class="industry-badge" id="sidebar-industry">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"
+              style="display:inline;vertical-align:middle;margin-right:0.25rem;">
+              <path
+                d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z">
+              </path>
+            </svg>
+            Company
+          </span>
+        </div>
+
+        <div class="completeness-card">
+          <div class="completeness-title">Profile Completeness</div>
+          <div class="prog-bar-wrap">
+            <div class="prog-bar" id="prog-bar" style="width:0%"></div>
+          </div>
+          <div class="prog-label" id="prog-label">0%</div>
+          <ul class="completeness-items" id="completeness-list">
+            <li><span class="check-todo" id="chk-company-name"></span> Company Name <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-industry"></span> Industry <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-description"></span> About / Description <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-company-size"></span> Company Size <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-phone"></span> Contact Phone <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-address"></span> Location / Address <span
+                style="color:#ef4444;font-size:0.7rem">*</span></li>
+            <li><span class="check-todo" id="chk-website"></span> Website</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Form -->
+      <div class="main-content">
+
+        <!-- Company Details -->
+        <div class="form-section">
+          <div class="section-header">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span class="section-title">Company Details</span>
+          </div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="company-name">Company Name <span style="color:#ef4444">*</span></label>
+                <input type="text" id="company-name" placeholder="e.g. Atlas Mining Corporation" required />
+              </div>
+              <div class="form-group">
+                <label for="company-industry">Industry <span style="color:#ef4444">*</span></label>
+                <select id="company-industry" required>
+                  <option value="">Select Industry</option>
+                  <option value="Mining & Resources">Mining &amp; Resources</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Education">Education</option>
+                  <option value="Banking & Finance">Banking &amp; Finance</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Retail & Commerce">Retail &amp; Commerce</option>
+                  <option value="Government & Public Service">Government &amp; Public Service</option>
+                  <option value="Hospitality & Tourism">Hospitality &amp; Tourism</option>
+                  <option value="Media & Communications">Media &amp; Communications</option>
+                  <option value="Engineering & Construction">Engineering &amp; Construction</option>
+                  <option value="Logistics & Shipping">Logistics &amp; Shipping</option>
+                  <option value="Agriculture">Agriculture</option>
+                  <option value="Non-profit / NGO">Non-profit / NGO</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="company-size">Company Size <span style="color:#ef4444">*</span></label>
+                <select id="company-size" required>
+                  <option value="">Select Size</option>
+                  <option value="1-10">1–10 employees</option>
+                  <option value="11-50">11–50 employees</option>
+                  <option value="51-200">51–200 employees</option>
+                  <option value="201-500">201–500 employees</option>
+                  <option value="501-1000">501–1,000 employees</option>
+                  <option value="1000+">1,000+ employees</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="company-website">Website <span class="optional">(optional)</span></label>
+                <input type="url" id="company-website" placeholder="https://yourcompany.com" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact & Location -->
+        <div class="form-section">
+          <div class="section-header">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span class="section-title">Contact &amp; Location</span>
+          </div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="company-address">Street Address <span style="color:#ef4444">*</span></label>
+                <input type="text" id="company-address" placeholder="e.g. 123 Main St, Barangay Poblacion" required />
+              </div>
+              <div class="form-group">
+                <label for="company-phone">Contact Phone <span style="color:#ef4444">*</span></label>
+                <input type="tel" id="company-phone" placeholder="e.g. 0917-123-4567" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="form-section">
+          <div class="section-header">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span class="section-title">About the Company</span>
+          </div>
+          <div class="section-body">
+            <div class="form-group">
+              <label for="company-description">Company Description <span style="color:#ef4444">*</span></label>
+              <textarea id="company-description"
+                placeholder="Tell students about your company, your culture, and what interns can expect..."
+                style="min-height:130px" required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="form-section">
+          <div class="section-header">
+            <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span class="section-title">Photo Gallery</span>
+          </div>
+          <div class="section-body">
+            <div class="gallery-info">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" width="16" height="16">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+              <span>Showcase your office, team, and workplace culture. Students will see these photos on your company
+                profile page. Upload up to 8 photos (max 3MB each).</span>
+            </div>
+            <input type="file" id="gallery-file" accept="image/jpeg,image/png,image/webp" style="display:none" />
+            <div class="gallery-grid" id="gallery-grid">
+              <div class="gallery-item">
+                <label class="gallery-upload-zone" for="gallery-file">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>Add Photo</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Bar -->
+        <div class="save-bar">
+          <span class="save-bar-text">Keep your profile updated to attract the best candidates.</span>
+          <div style="display:flex;gap:0.75rem">
+            <a href="employer-dashboard.html"><button class="btn btn-outline" type="button">Go to Dashboard</button></a>
+            <button class="btn btn-primary" id="save-btn" onclick="saveProfile()">Save Changes</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="success-modal">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3a7a00"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3>Profile Saved!</h3>
+      <p id="modal-body-text">Your company profile has been updated.</p>
+      <button class="btn-modal" onclick="closeModal()">Got it</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase-init.js';
+    import { requireAuth, getUserProfile, updateUserProfile, uploadProfilePhoto } from './supabase-auth.js';
+
+    let currentUser = null;
+    let currentProfile = null;
+    let galleryPhotos = [];
+
+    // ---- Notification detail modal state ----
+    let _currentNotifId = null;
+
+    // SVG icon used in the delete button — defined once so it can be restored on error
+    const DELETE_BTN_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+
+    // ── Logo upload ──
+    function setLogoPhoto(url) {
+      const el = document.getElementById('company-logo-initials');
+      el.style.backgroundImage = `url(${url})`;
+      el.textContent = '';
+    }
+
+    document.getElementById('logo-file').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Photo too large. Please use an image under 3 MB.');
+        return;
+      }
+
+      const wrapper = document.getElementById('logo-wrapper');
+      const badge = document.getElementById('logo-badge');
+      wrapper.classList.add('logo-uploading');
+      badge.textContent = '↻';
+
+      const localUrl = URL.createObjectURL(file);
+      setLogoPhoto(localUrl);
+
+      try {
+        const result = await uploadProfilePhoto(currentUser.id, file);
+        if (!result.success) throw new Error(result.error || 'Upload failed.');
+        setLogoPhoto(result.url);
+        URL.revokeObjectURL(localUrl);
+        if (currentProfile) {
+          currentProfile.photo_url = result.url;
+        }
+        alert('Company logo updated successfully!');
+      } catch (err) {
+        console.error('Logo upload error:', err);
+        const companyName = currentProfile?.company_name || 'Your Company';
+        const initials = companyName.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || 'C';
+        const logoEl = document.getElementById('company-logo-initials');
+        logoEl.style.backgroundImage = '';
+        logoEl.textContent = initials;
+        alert('Could not upload logo: ' + err.message);
+      } finally {
+        wrapper.classList.remove('logo-uploading');
+        badge.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg>';
+        e.target.value = '';
+      }
+    });
+
+    // Completeness fields
+    const FIELDS = [
+      { key: 'company_name', el: 'chk-company-name', inputId: 'company-name' },
+      { key: 'company_industry', el: 'chk-industry', inputId: 'company-industry' },
+      { key: 'company_description', el: 'chk-description', inputId: 'company-description' },
+      { key: 'company_size', el: 'chk-company-size', inputId: 'company-size' },
+      { key: 'company_phone', el: 'chk-phone', inputId: 'company-phone' },
+      { key: 'company_address', el: 'chk-address', inputId: 'company-address' },
+      { key: 'company_website', el: 'chk-website', inputId: 'company-website' }
+    ];
+
+    async function init() {
+      try {
+        currentUser = await requireAuth();
+        currentProfile = await getUserProfile(currentUser.id);
+
+        if (currentProfile && currentProfile.role !== 'employer') {
+          window.location.href = 'dashboard.html';
+          return;
+        }
+
+        populateForm(currentProfile);
+        updateSidebar(currentProfile);
+        updateCompleteness(currentProfile);
+        await loadGallery();
+        await loadNotifications();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('onboarding') === 'true') {
+          document.getElementById('onboarding-banner').classList.add('show');
+        }
+
+        setTimeout(function () {
+          var loader = document.getElementById('page-loader');
+          if (loader) loader.classList.add('hidden');
+        }, 100);
+      } catch (err) {
+        console.error('Init error:', err);
+        var loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('hidden');
+      }
+    }
+
+    function populateForm(profile) {
+      if (!profile) return;
+      document.getElementById('company-name').value = profile.company_name || '';
+      document.getElementById('company-industry').value = profile.company_industry || '';
+      document.getElementById('company-size').value = profile.company_size || '';
+      document.getElementById('company-website').value = profile.company_website || '';
+      document.getElementById('company-address').value = profile.company_address || '';
+      document.getElementById('company-phone').value = profile.company_phone || '';
+      document.getElementById('company-description').value = profile.company_description || '';
+    }
+
+    function updateSidebar(profile) {
+      if (!profile) return;
+      const company = profile.company_name || 'Your Company';
+      const initials = company.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || 'C';
+
+      const logoEl = document.getElementById('company-logo-initials');
+      if (profile.photo_url) {
+        setLogoPhoto(profile.photo_url);
+      } else {
+        logoEl.style.backgroundImage = '';
+        logoEl.textContent = initials;
+      }
+
+      document.getElementById('sidebar-company-name').textContent = company;
+      document.getElementById('sidebar-contact-name').textContent = profile.full_name || '';
+      const industryEl = document.getElementById('sidebar-industry');
+      if (profile.company_industry) {
+        industryEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:0.25rem;"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"></path></svg> ' + profile.company_industry;
+      } else {
+        industryEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:0.25rem;"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"></path></svg> Company';
+      }
+
+      const userAvatarEl = document.getElementById('user-avatar');
+      if (profile.photo_url) {
+        userAvatarEl.style.backgroundImage = `url(${profile.photo_url})`;
+        userAvatarEl.textContent = '';
+      } else {
+        userAvatarEl.textContent = initials.charAt(0);
+      }
+    }
+
+    function updateCompleteness(profile) {
+      if (!profile) return;
+      let done = 0;
+      FIELDS.forEach(function (f) {
+        var filled = !!(profile[f.key] && profile[f.key].toString().trim());
+        var el = document.getElementById(f.el);
+        if (filled) { el.className = 'check-done'; el.textContent = ''; done++; }
+        else { el.className = 'check-todo'; el.textContent = ''; }
+      });
+      var pct = Math.round((done / FIELDS.length) * 100);
+      document.getElementById('prog-bar').style.width = pct + '%';
+      document.getElementById('prog-label').textContent = pct + '% complete';
+    }
+
+    window.saveProfile = async function () {
+      var btn = document.getElementById('save-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      var companyName = document.getElementById('company-name').value.trim();
+      var industry = document.getElementById('company-industry').value;
+      var companySize = document.getElementById('company-size').value;
+      var address = document.getElementById('company-address').value.trim();
+      var phone = document.getElementById('company-phone').value.trim();
+      var description = document.getElementById('company-description').value.trim();
+
+      if (!companyName || !industry || !companySize || !address || !phone || !description) {
+        alert('Please fill in all required fields (marked with *).');
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+        return;
+      }
+
+      var updates = {
+        company_name: companyName,
+        company_industry: industry,
+        company_size: companySize,
+        company_website: document.getElementById('company-website').value.trim(),
+        company_address: address,
+        company_phone: phone,
+        company_description: description
+      };
+
+      var result = await updateUserProfile(currentUser.id, updates);
+      btn.disabled = false;
+      btn.textContent = 'Save Changes';
+
+      if (result && result.error) {
+        alert('Error saving: ' + result.error);
+        return;
+      }
+
+      Object.assign(currentProfile, updates);
+      updateSidebar(currentProfile);
+      updateCompleteness(currentProfile);
+
+      var isOnboarding = new URLSearchParams(window.location.search).get('onboarding') === 'true';
+      document.getElementById('modal-body-text').textContent = isOnboarding
+        ? 'Your company profile is set up. You can now post internship opportunities!'
+        : 'Your company profile has been updated.';
+      document.getElementById('success-modal').classList.add('show');
+    };
+
+    window.closeModal = function () {
+      document.getElementById('success-modal').classList.remove('show');
+      if (new URLSearchParams(window.location.search).get('onboarding') === 'true') {
+        window.location.href = 'employer-dashboard.html';
+      }
+    };
+
+    window.handleLogout = async function () {
+      if (confirm('Are you sure you want to logout?')) {
+        await supabase.auth.signOut();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      }
+    };
+
+    // Live sidebar update as user types
+    document.getElementById('company-name').addEventListener('input', function () {
+      var val = this.value || 'Your Company';
+      document.getElementById('sidebar-company-name').textContent = val;
+      var initials = val.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || 'C';
+      if (!currentProfile?.photo_url) {
+        document.getElementById('company-logo-initials').textContent = initials;
+      }
+      var avatarEl = document.getElementById('user-avatar');
+      if (!currentProfile?.photo_url) {
+        avatarEl.textContent = initials.charAt(0);
+      }
+    });
+
+    document.getElementById('company-industry').addEventListener('change', function () {
+      var val = this.value || 'Company';
+      var industryEl = document.getElementById('sidebar-industry');
+      industryEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline;vertical-align:middle;margin-right:0.25rem;"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"></path></svg> ' + (val || 'Company');
+    });
+
+    // ==================== PHOTO GALLERY ====================
+    async function loadGallery() {
+      if (!currentUser) return;
+      const { data } = await supabase
+        .from('company_gallery')
+        .select('*')
+        .eq('employer_id', currentUser.id)
+        .order('display_order', { ascending: true });
+
+      galleryPhotos = data || [];
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const maxPhotos = 8;
+      let html = '';
+
+      galleryPhotos.forEach(function (photo) {
+        html += '<div class="gallery-item">'
+          + '<img src="' + photo.photo_url + '" alt="Gallery photo" />'
+          + '<button class="gallery-delete-btn" onclick="deleteGalleryPhoto(\'' + photo.id + '\')" title="Delete photo">×</button>'
+          + '</div>';
+      });
+
+      if (galleryPhotos.length < maxPhotos) {
+        html += '<div class="gallery-item">'
+          + '<label class="gallery-upload-zone" for="gallery-file">'
+          + '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg><span>Add Photo</span></label>'
+          + '</div>';
+      }
+
+      grid.innerHTML = html;
+    }
+
+    document.getElementById('gallery-file').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Photo too large. Please use an image under 3 MB.');
+        e.target.value = '';
+        return;
+      }
+
+      if (galleryPhotos.length >= 8) {
+        alert('Maximum 8 photos allowed.');
+        e.target.value = '';
+        return;
+      }
+
+      const grid = document.getElementById('gallery-grid');
+      const loadingItem = document.createElement('div');
+      loadingItem.className = 'gallery-item gallery-loading';
+      loadingItem.id = 'temp-loading';
+      grid.insertBefore(loadingItem, grid.lastChild);
+
+      try {
+        const fileExt = file.name.split('.').pop();
+        const fileName = currentUser.id + '/' + Date.now() + '.' + fileExt;
+        const { data: uploadData, error: uploadError } = await supabase.storage
+          .from('company-gallery')
+          .upload(fileName, file, { cacheControl: '3600', upsert: false });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabase.storage.from('company-gallery').getPublicUrl(fileName);
+        const photoUrl = urlData.publicUrl;
+
+        const { data: insertData, error: insertError } = await supabase
+          .from('company_gallery')
+          .insert({ employer_id: currentUser.id, photo_url: photoUrl, display_order: galleryPhotos.length })
+          .select()
+          .single();
+
+        if (insertError) throw insertError;
+
+        galleryPhotos.push(insertData);
+        renderGallery();
+      } catch (err) {
+        console.error('Gallery upload error:', err);
+        alert('Could not upload photo: ' + err.message);
+      } finally {
+        const loading = document.getElementById('temp-loading');
+        if (loading) loading.remove();
+        e.target.value = '';
+      }
+    });
+
+    window.deleteGalleryPhoto = async function (photoId) {
+      if (!confirm('Delete this photo from your gallery?')) return;
+
+      try {
+        const photo = galleryPhotos.find(function (p) { return p.id === photoId; });
+        if (!photo) return;
+
+        const url = new URL(photo.photo_url);
+        const pathSegments = url.pathname.split('/');
+        const fileName = pathSegments.slice(pathSegments.indexOf('company-gallery') + 1).join('/');
+
+        await supabase.storage.from('company-gallery').remove([fileName]);
+
+        const { error } = await supabase.from('company_gallery').delete().eq('id', photoId);
+        if (error) throw error;
+
+        galleryPhotos = galleryPhotos.filter(function (p) { return p.id !== photoId; });
+        renderGallery();
+      } catch (err) {
+        console.error('Gallery delete error:', err);
+        alert('Could not delete photo: ' + err.message);
+      }
+    };
+
+    // ==================== NOTIFICATIONS ====================
+    async function loadNotifications() {
+      if (!currentUser) return;
+      var { data } = await supabase
+        .from('notifications')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      var list = document.getElementById('notif-list');
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="notif-empty">No notifications yet</p>';
+        document.getElementById('notif-badge').style.display = 'none';
+        return;
+      }
+
+      var unread = data.filter(function (n) { return !n.is_read; }).length;
+      var badge = document.getElementById('notif-badge');
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : unread;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      var getSvgIcon = function (type) {
+        var svgs = {
+          status_update: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+          new_application: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+          general: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+        };
+        return svgs[type] || svgs.general;
+      };
+
+      // Store globally for modal access
+      window._notifData = {};
+      data.forEach(function (n) { window._notifData[n.id] = n; });
+
+      list.innerHTML = data.map(function (n) {
+        var time = getNotifTimeAgo(n.created_at);
+        return '<div class="notif-item' + (n.is_read ? '' : ' unread') + '" data-id="' + n.id + '" onclick="openNotifDetailModal(\'' + n.id + '\')">'
+          + '<div class="notif-icon">' + getSvgIcon(n.type) + '</div>'
+          + '<div class="notif-content">'
+          + '<div class="notif-title">' + n.title + '</div>'
+          + '<div class="notif-msg">' + n.message + '</div>'
+          + '<div class="notif-time">' + time + '</div>'
+          + '</div>'
+          + (n.is_read ? '' : '<div class="notif-dot"></div>')
+          + '</div>';
+      }).join('');
+    }
+
+    // ==================== NOTIFICATION DETAIL MODAL ====================
+    window.openNotifDetailModal = async function (notifId) {
+      document.getElementById('notif-wrap').classList.remove('open');
+
+      var n = window._notifData && window._notifData[notifId];
+      if (!n) return;
+
+      _currentNotifId = notifId;
+
+      var iconSvgs = {
+        status_update: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#6b7c00"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+        new_application: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#6b7c00"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+        general: '<svg width="24" height="24" viewBox="0 0 24 24" fill="#6b7c00"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+      };
+      document.getElementById('notif-detail-icon').innerHTML = iconSvgs[n.type] || iconSvgs.general;
+      document.getElementById('notif-detail-title').textContent = n.title;
+      document.getElementById('notif-detail-message').textContent = n.message;
+      document.getElementById('notif-detail-time-text').textContent = formatFullDate(n.created_at);
+
+      // Reset delete button to default state every time the modal opens
+      var deleteBtn = document.getElementById('notif-detail-delete');
+      deleteBtn.disabled = false;
+      deleteBtn.innerHTML = DELETE_BTN_ICON + ' Delete';
+
+      document.getElementById('notif-detail-modal').classList.add('show');
+
+      // Mark as read if unread
+      if (!n.is_read) {
+        await supabase.from('notifications').update({ is_read: true }).eq('id', notifId);
+        n.is_read = true;
+        await loadNotifications();
+      }
+    };
+
+    function closeNotifDetailModal() {
+      document.getElementById('notif-detail-modal').classList.remove('show');
+      _currentNotifId = null;
+    }
+
+    // ==================== DELETE NOTIFICATION ====================
+    document.getElementById('notif-detail-delete').addEventListener('click', async function () {
+      if (!_currentNotifId) return;
+      if (!currentUser) return;
+
+      if (!confirm('Delete this notification? This cannot be undone.')) return;
+
+      var btn = this;
+      btn.disabled = true;
+      btn.textContent = 'Deleting…';
+
+      try {
+        var { error } = await supabase
+          .from('notifications')
+          .delete()
+          .eq('id', _currentNotifId)
+          .eq('user_id', currentUser.id);   // safety: only own notifications
+
+        if (error) throw error;
+
+        // Remove from local cache for instant dropdown refresh
+        if (window._notifData && window._notifData[_currentNotifId]) {
+          delete window._notifData[_currentNotifId];
+        }
+
+        closeNotifDetailModal();
+        await loadNotifications();          // refresh badge + list
+      } catch (err) {
+        console.error('Delete notification error:', err);
+        alert('Could not delete notification: ' + (err.message || 'Please try again.'));
+        // Restore button so the user can retry
+        btn.disabled = false;
+        btn.innerHTML = DELETE_BTN_ICON + ' Delete';
+      }
+    });
+
+    document.getElementById('notif-detail-close').addEventListener('click', closeNotifDetailModal);
+    document.getElementById('notif-detail-dismiss').addEventListener('click', closeNotifDetailModal);
+    document.getElementById('notif-detail-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeNotifDetailModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('notif-detail-modal').classList.contains('show')) {
+        closeNotifDetailModal();
+      }
+    });
+
+    function getNotifTimeAgo(dateStr) {
+      var diff = Date.now() - new Date(dateStr).getTime();
+      var mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return mins + 'm ago';
+      var hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + 'h ago';
+      return Math.floor(hrs / 24) + 'd ago';
+    }
+
+    function formatFullDate(dateStr) {
+      var d = new Date(dateStr);
+      return d.toLocaleDateString('en-PH', { month: 'long', day: 'numeric', year: 'numeric' })
+        + ' at '
+        + d.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit', hour12: true });
+    }
+
+    // ==================== BELL TOGGLE ====================
+    document.getElementById('notif-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('notif-wrap').classList.toggle('open');
+    });
+    document.getElementById('notif-dropdown').addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+      document.getElementById('notif-wrap').classList.remove('open');
+    });
+    document.getElementById('notif-mark-all').addEventListener('click', async function () {
+      if (!currentUser) return;
+      await supabase.from('notifications')
+        .update({ is_read: true })
+        .eq('user_id', currentUser.id)
+        .eq('is_read', false);
+      await loadNotifications();
+    });
+
+    init();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CebuInternships — Find Internships in Cebu</title>
+  <meta name="description"
+    content="Connect with Province-wide reach employers and find OJT placements in Cebu. The premier internship platform for students." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Landing Page Specific Styles */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: white;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+      z-index: var(--z-sticky);
+      padding: var(--space-4) 0;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      color: var(--gray-900);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--primary-dark);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--gradient-hero);
+      color: white;
+      padding: 120px 0 var(--space-24);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0v60M0 30h60" stroke="rgba(200,241,53,0.05)" stroke-width="1"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: rgba(200, 241, 53, 0.15);
+      border: 1px solid rgba(200, 241, 53, 0.3);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-6);
+      animation: slideDown 0.6s ease-out;
+    }
+
+    .hero-title {
+      font-size: var(--text-6xl);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: var(--space-6);
+      color: white;
+      animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: var(--text-xl);
+      color: var(--gray-300);
+      max-width: 700px;
+      margin: 0 auto var(--space-8);
+      line-height: var(--leading-relaxed);
+      animation: slideUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-12);
+      animation: slideUp 0.8s ease-out 0.6s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-12);
+      margin-top: var(--space-16);
+      animation: fadeIn 1s ease-out 0.8s both;
+    }
+
+    .hero-stat-value {
+      display: block;
+      font-size: var(--text-4xl);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--gray-400);
+      margin-top: var(--space-2);
+    }
+
+    /* Trust Section */
+    .trust-section {
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      padding: var(--space-12) 0;
+    }
+
+    .trust-label {
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-6);
+    }
+
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .company-logo {
+      text-align: center;
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--gray-400);
+      transition: var(--transition-base);
+      padding: var(--space-4);
+    }
+
+    .company-logo:hover {
+      color: var(--gray-700);
+      transform: scale(1.05);
+    }
+
+    /* Role Selection Section */
+    .roles-section {
+      padding: var(--space-24) 0;
+      background: var(--gray-50);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-3);
+    }
+
+    .section-title {
+      font-size: var(--text-4xl);
+      font-weight: 900;
+      color: var(--gray-900);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-subtitle {
+      font-size: var(--text-lg);
+      color: var(--gray-600);
+      line-height: var(--leading-relaxed);
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: var(--space-8);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .role-card {
+      position: relative;
+      background: white;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: var(--transition-smooth);
+    }
+
+    .role-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(200, 241, 53, 0.15);
+    }
+
+    .role-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .role-card-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-4);
+      display: block;
+    }
+
+    .role-card-title {
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: var(--space-3);
+    }
+
+    .role-card-desc {
+      font-size: var(--text-base);
+      color: var(--gray-600);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-6);
+    }
+
+    .role-card-perks {
+      list-style: none;
+      margin-bottom: var(--space-6);
+    }
+
+    .role-card-perks li {
+      font-size: var(--text-sm);
+      color: var(--gray-700);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .role-card-perks li:last-child {
+      border-bottom: none;
+    }
+
+    .role-card-perks li::before {
+      content: '✓';
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-lighter);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      flex-shrink: 0;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      padding: var(--space-24) 0;
+      background: white;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-12);
+    }
+
+    .testimonial-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      transition: var(--transition-smooth);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .testimonial-stars {
+      color: #fbbf24;
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-4);
+    }
+
+    .testimonial-text {
+      font-size: var(--text-base);
+      color: var(--gray-700);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-5);
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--text-lg);
+      color: var(--gray-900);
+    }
+
+    .testimonial-info {
+      flex: 1;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: var(--space-1);
+    }
+
+    .testimonial-role {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--gradient-hero);
+      color: white;
+      padding: var(--space-24) 0;
+      text-align: center;
+    }
+
+    .cta-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-size: var(--text-4xl);
+      font-weight: 900;
+      margin-bottom: var(--space-4);
+      color: white;
+    }
+
+    .cta-subtitle {
+      font-size: var(--text-lg);
+      color: var(--gray-300);
+      margin-bottom: var(--space-8);
+      line-height: var(--leading-relaxed);
+    }
+
+    .cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    /* About Section */
+    .about-section {
+      padding: var(--space-24) 0;
+      background: white;
+    }
+
+    .about-grid {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-8);
+      margin-bottom: var(--space-12);
+    }
+
+    .about-card {
+      padding: var(--space-6);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+    }
+
+    .about-card h3 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .about-card p {
+      color: var(--gray-600);
+      line-height: var(--leading-relaxed);
+    }
+
+    .about-highlight {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: white;
+    }
+
+    .about-highlight h3 {
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      margin-bottom: var(--space-4);
+      color: white;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-6);
+    }
+
+    .about-feature {
+      text-align: center;
+    }
+
+    .about-feature-icon {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-2);
+    }
+
+    .about-feature-title {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+
+    .about-feature-desc {
+      font-size: var(--text-sm);
+      opacity: 0.9;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: var(--space-24) 0;
+      background: var(--gray-50);
+    }
+
+    .contact-grid {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-12);
+    }
+
+    .contact-card {
+      background: white;
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+    }
+
+    .contact-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .contact-card h3 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: var(--space-3);
+    }
+
+    .contact-card a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-card p {
+      color: var(--gray-600);
+      font-size: var(--text-sm);
+      margin-top: var(--space-2);
+    }
+
+    .location-card {
+      background: white;
+      padding: var(--space-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+
+    .location-card h3 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    .location-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-8);
+      text-align: left;
+    }
+
+    .location-item-title {
+      font-weight: 600;
+      color: var(--gray-900);
+      margin-bottom: var(--space-2);
+    }
+
+    .location-item-text {
+      color: var(--gray-600);
+      line-height: var(--leading-relaxed);
+    }
+
+    .social-section {
+      margin-top: var(--space-8);
+      text-align: center;
+    }
+
+    .social-title {
+      color: var(--gray-600);
+      margin-bottom: var(--space-4);
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    .social-link {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .social-link:hover {
+      transform: scale(1.1);
+    }
+
+    .social-link svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .social-text {
+      color: var(--gray-500);
+      font-size: var(--text-sm);
+      margin-top: var(--space-4);
+    }
+
+    /* Icon styles */
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-lg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      padding: var(--space-12) 0;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .footer-logo {
+      font-size: var(--text-xl);
+      font-weight: 900;
+      color: white;
+    }
+
+    .footer-logo span {
+      color: var(--primary);
+    }
+
+    .footer-text {
+      color: var(--gray-500);
+      font-size: var(--text-sm);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--gray-400);
+      font-size: var(--text-sm);
+      transition: var(--transition-base);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 100px 0 var(--space-16);
+      }
+
+      .hero-title {
+        font-size: var(--text-4xl);
+      }
+
+      .hero-subtitle {
+        font-size: var(--text-base);
+        padding: 0 var(--space-4);
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        padding: 0 var(--space-4);
+      }
+
+      .hero-cta a,
+      .hero-cta button {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+
+      .role-cards {
+        grid-template-columns: 1fr;
+        padding: 0 var(--space-4);
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-buttons a {
+        width: 100%;
+        text-align: center;
+        max-width: 320px;
+      }
+
+      .nav-cta .btn-secondary {
+        display: none;
+      }
+
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .location-details {
+        grid-template-columns: 1fr;
+      }
+
+      .social-links {
+        flex-wrap: wrap;
+      }
+
+      .section-title {
+        font-size: var(--text-3xl);
+      }
+
+      .cta-title {
+        font-size: var(--text-3xl);
+      }
+
+      /* Nav container */
+      .nav-container {
+        padding: 0 var(--space-4);
+      }
+    }
+
+    /* Small phones (≤480px) */
+    @media (max-width: 480px) {
+      .hero {
+        padding: 90px 0 var(--space-12);
+      }
+
+      .hero-title {
+        font-size: var(--text-3xl);
+        padding: 0 var(--space-3);
+      }
+
+      .hero-subtitle {
+        font-size: var(--text-sm);
+        padding: 0 var(--space-3);
+      }
+
+      .hero-stat-value {
+        font-size: var(--text-2xl);
+      }
+
+      .section-title {
+        font-size: var(--text-2xl);
+      }
+
+      .section-subtitle {
+        font-size: var(--text-base);
+        padding: 0 var(--space-3);
+      }
+
+      .cta-title {
+        font-size: var(--text-2xl);
+      }
+
+      .cta-subtitle {
+        font-size: var(--text-sm);
+      }
+
+      .role-card {
+        padding: var(--space-6);
+      }
+
+      .role-card-title {
+        font-size: var(--text-xl);
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: var(--space-6);
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: var(--space-3);
+        align-items: center;
+      }
+
+      /* Company trust grid tighter */
+      .company-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
+      }
+
+      .company-logo {
+        font-size: var(--text-sm);
+        padding: var(--space-3);
+      }
+
+      /* Prevent iOS zoom on any inputs */
+      input {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Disable hover lift on touch */
+    @media (hover: none) {
+      .role-card:hover {
+        transform: none;
+        border-color: var(--gray-200);
+        box-shadow: none;
+      }
+
+      .role-card:hover::before {
+        transform: scaleX(0);
+      }
+
+      .testimonial-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .social-link:hover {
+        transform: none;
+      }
+
+      .company-logo:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Cebu<span>Internships</span></a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-container">
+
+      <h1 class="hero-title">
+        Find Your Perfect<br />
+        <span class="hero-gradient-text">Internship in Cebu</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        The premier platform connecting college students with top-tier employers for OJT placements and internships
+        across the entire province of Cebu. From IT hubs to industrial leaders, start your career journey today.
+
+      <div class="hero-cta">
+        <a href="login.html?tab=signup&role=student" class="btn btn-primary btn-xl">Find Internships →</a>
+        <a href="login.html?tab=signup&role=employer" class="btn btn-secondary btn-xl">Post Opportunities</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-value" id="stat-students">...</span>
+          <span class="hero-stat-label">Active Students</span>
+        </div>
+        <div>
+          <span class="hero-stat-value" id="stat-companies">...</span>
+          <span class="hero-stat-label">Province-wide reach Companies</span>
+        </div>
+        <div>
+          <span class="hero-stat-value" id="stat-placements">...</span>
+          <span class="hero-stat-label">Placements Made</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust-section">
+    <div class="container">
+      <p class="trust-label">Industry Sectors Across Cebu Province</p>
+      <div class="company-grid">
+        <div class="company-logo">IT & Business Services</div>
+        <div class="company-logo">Tourism & Hospitality</div>
+        <div class="company-logo">Manufacturing & Export</div>
+        <div class="company-logo">Maritime & Logistics</div>
+        <div class="company-logo">Creative & Digital Arts</div>
+        <div class="company-logo">Health & Wellness</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Selection Section -->
+  <section class="roles-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Get Started</span>
+        <h2 class="section-title">Join as a Student or Employer</h2>
+        <p class="section-subtitle">
+          Whether you're looking for an internship or hiring interns, CebuInternships makes the process simple and
+          efficient.
+        </p>
+      </div>
+
+      <div class="role-cards">
+        <!-- Student Card -->
+        <a href="login.html?tab=signup&role=student" class="role-card stagger-item">
+          <span class="role-card-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"
+                fill="currentColor" />
+            </svg>
+          </span>
+          <h3 class="role-card-title">I'm a Student</h3>
+          <p class="role-card-desc">
+            Looking for OJT placements and internship opportunities in Cebu Province. Build your career with
+            Province-wide reach companies.
+          </p>
+          <ul class="role-card-perks">
+            <li>Browse verified internship opportunities</li>
+            <li>Apply with one-click using your profile</li>
+            <li>Track all applications in one dashboard</li>
+            <li>Get matched with suitable positions</li>
+            <li>Build a professional portfolio</li>
+          </ul>
+          <div class="btn btn-primary btn-lg btn-block">Get Started as Student →</div>
+        </a>
+
+        <!-- Employer Card -->
+        <a href="login.html?tab=signup&role=employer" class="role-card stagger-item">
+          <span class="role-card-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13 3V21H21V3M17 7H19V9H17M17 11H19V13H17M17 15H19V17H17M3 13H11V21H3M7 15H9V17H7V15M9 3H11V11H3V3M5 5V9H9V5H5Z"
+                fill="currentColor" />
+            </svg>
+          </span>
+          <h3 class="role-card-title">I'm an Employer</h3>
+          <p class="role-card-desc">
+            Recruit top-tier OJT trainees and interns from Cebu's leading universities and colleges. Find the province's
+            best emerging talent.
+          </p>
+          <ul class="role-card-perks">
+            <li>Post unlimited internship openings</li>
+            <li>Review qualified student applications</li>
+            <li>Manage applicants efficiently</li>
+            <li>Build your employer brand</li>
+            <li>Connect with top Cebuano students</li>
+          </ul>
+          <div class="btn btn-dark btn-lg btn-block">Get Started as Employer →</div>
+        </a>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-10); color: var(--gray-600);">
+        Already have an account? <a href="login.html" style="color: var(--primary-dark); font-weight: 600;">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About</span>
+        <h2 class="section-title">Bridging Students and Employers in Cebu</h2>
+        <p class="section-subtitle">
+          CebuInternships is the premier internship platform bridging the gap between Cebu’s ambitious students and the
+          province’s most innovative employers. We facilitate meaningful OJT experiences that turn students into
+          professionals.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-cards">
+          <div class="about-card">
+            <h3>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z"
+                  fill="#1e293b" />
+              </svg>
+              Our Mission
+            </h3>
+            <p>
+              To revolutionize the OJT placement process by connecting ambitious students from across Cebu with the
+              province’s most innovative businesses, fostering regional talent development and strengthening the
+              island’s future workforce.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 20.42L2.79 14.21L5.62 11.38L9 14.77L18.88 4.88L21.71 7.71L9 20.42Z" fill="#1e293b" />
+              </svg>
+              Our Vision
+            </h3>
+            <p>
+              To become the premier digital gateway for internship placements in the province of Cebu, empowering the
+              next generation of professionals with world-class practical experience while helping Cebuano enterprises
+              thrive with fresh, Province-wide reach talent.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-highlight">
+          <h3>Why Choose CebuInternships?</h3>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M15 11V5.83L13.41 7.41L12 6L16 2L20 6L18.59 7.41L17 5.83V11H15M2 22V20H6V9.5L1 12V10L12 4L23 10V12L18 9.5V20H22V22H2Z" />
+                </svg>
+              </div>
+              <div class="about-feature-title">Cebu-Wide Network</div>
+              <div class="about-feature-desc">Province-wide reach</div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 2V13H10V22L17 10H13L17 2H7Z" />
+                </svg>
+              </div>
+              <div class="about-feature-title">Fast Matching</div>
+              <div class="about-feature-desc">Quick & efficient</div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 7L9 19L3.5 13.5L4.91 12.09L9 16.17L19.59 5.59L21 7Z" />
+                </svg>
+              </div>
+              <div class="about-feature-title">Verified</div>
+              <div class="about-feature-desc">Trusted employers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">
+          Have questions? We're here to help students and employers connect successfully.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards">
+          <!-- General Contact -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <h3>General Inquiries</h3>
+            <a href="mailto:margzsmargxs@gmail.com">margzsmargxs@gmail.com</a>
+            <p>For general questions and information</p>
+          </div>
+
+          <!-- Employer Partnerships -->
+          <div class="contact-card">
+            <div class="contact-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M13 3V21H21V3M17 7H19V9H17M17 11H19V13H17M17 15H19V17H17M3 13H11V21H3M7 15H9V17H7V15M9 3H11V11H3V3M5 5V9H9V5H5Z"
+                  fill="white" />
+              </svg>
+            </div>
+            <h3>Employer Partnerships</h3>
+            <a href="mailto:louisemargaretteursal@gmail.com">louisemargaretteursal@gmail.com</a>
+            <p>Partner with us to find interns</p>
+          </div>
+        </div>
+
+        <!-- Location & Hours -->
+        <div class="location-card">
+          <h3>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"
+                fill="#1e293b" />
+            </svg>
+            Location & Hours
+          </h3>
+          <div class="location-details">
+            <div>
+              <div class="location-item-title">Office Location</div>
+              <p class="location-item-text">
+                Cebu City, Cebu<br>
+                Philippines
+              </p>
+            </div>
+            <div>
+              <div class="location-item-title">Support Hours</div>
+              <p class="location-item-text">
+                Monday - Friday<br>
+                8:00 AM - 5:00 PM (PHT)<br>
+                <span style="font-size: var(--text-sm); color: var(--gray-500);">We typically respond within 24
+                  hours</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="social-section">
+          <p class="social-title">Connect With Us</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/louisemargarette.ursal.9" target="_blank" rel="noopener noreferrer"
+              class="social-link" title="Facebook">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 16.84 5.44 20.87 10 21.8V15H8V12H10V9.5C10 7.57 11.57 6 13.5 6H16V9H14C13.45 9 13 9.45 13 10V12H16V15H13V21.95C18.05 21.45 22 17.19 22 12Z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/louise-margarette-ursal-635b633b3" target="_blank"
+              rel="noopener noreferrer" class="social-link" title="LinkedIn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 3C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19ZM18.5 18.5V13.2C18.5 12.3354 18.1565 11.5062 17.5452 10.8948C16.9338 10.2835 16.1046 9.94 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17C14.6813 12.17 15.0374 12.3175 15.2999 12.5801C15.5625 12.8426 15.71 13.1987 15.71 13.57V18.5H18.5ZM6.88 8.56C7.32556 8.56 7.75288 8.383 8.06794 8.06794C8.383 7.75288 8.56 7.32556 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19C6.43178 5.19 6.00193 5.36805 5.68499 5.68499C5.36805 6.00193 5.19 6.43178 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56ZM8.27 18.5V10.13H5.5V18.5H8.27Z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/margzzss/" target="_blank" rel="noopener noreferrer" class="social-link"
+              title="Instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 17.7383 21.3889 19.2135 20.3012 20.3012C19.2135 21.3889 17.7383 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 6.26174 2.61107 4.78649 3.69878 3.69878C4.78649 2.61107 6.26174 2 7.8 2ZM7.6 4C6.64522 4 5.72955 4.37928 5.05442 5.05442C4.37928 5.72955 4 6.64522 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C17.3548 20 18.2705 19.6207 18.9456 18.9456C19.6207 18.2705 20 17.3548 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6ZM17.25 5.5C17.5815 5.5 17.8995 5.6317 18.1339 5.86612C18.3683 6.10054 18.5 6.41848 18.5 6.75C18.5 7.08152 18.3683 7.39946 18.1339 7.63388C17.8995 7.8683 17.5815 8 17.25 8C16.9185 8 16.6005 7.8683 16.3661 7.63388C16.1317 7.39946 16 7.08152 16 6.75C16 6.41848 16.1317 6.10054 16.3661 5.86612C16.6005 5.6317 16.9185 5.5 17.25 5.5ZM12 7C13.3261 7 14.5979 7.52678 15.5355 8.46447C16.4732 9.40215 17 10.6739 17 12C17 13.3261 16.4732 14.5979 15.5355 15.5355C14.5979 16.4732 13.3261 17 12 17C10.6739 17 9.40215 16.4732 8.46447 15.5355C7.52678 14.5979 7 13.3261 7 12C7 10.6739 7.52678 9.40215 8.46447 8.46447C9.40215 7.52678 10.6739 7 12 7ZM12 9C11.2044 9 10.4413 9.31607 9.87868 9.87868C9.31607 10.4413 9 11.2044 9 12C9 12.7956 9.31607 13.5587 9.87868 14.1213C10.4413 14.6839 11.2044 15 12 15C12.7956 15 13.5587 14.6839 14.1213 14.1213C14.6839 13.5587 15 12.7956 15 12C15 11.2044 14.6839 10.4413 14.1213 9.87868C13.5587 9.31607 12.7956 9 12 9Z" />
+              </svg>
+            </a>
+          </div>
+          <p class="social-text">
+            Follow us for updates, success stories, and opportunities
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Cebu<span>Internships</span></div>
+        <p class="footer-text">
+          Empowering Cebu's next generation of professionals by bridging the gap between academia and industry.
+        </p>
+        </p>
+        <ul class="footer-links">
+          <li><a href="login.html">Sign In</a></li>
+          <li><a href="login.html?tab=signup">Sign Up</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <p class="footer-text">
+          © 2025 CebuInternships · Built for Cebu
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Animation Utilities -->
+  <script defer src="./animations.js"></script>
+
+  <script type="module">
+    import { supabase } from './supabase-init.js';
+
+    async function updateStats() {
+      try {
+        // Count students
+        const { count: studentCount } = await supabase
+          .from('profiles')
+          .select('*', { count: 'exact', head: true })
+          .eq('role', 'student');
+
+        // Count companies/employers
+        const { count: companyCount } = await supabase
+          .from('profiles')
+          .select('*', { count: 'exact', head: true })
+          .eq('role', 'employer');
+
+        // Count placements (accepted applications)
+        const { count: placementCount } = await supabase
+          .from('applications')
+          .select('*', { count: 'exact', head: true })
+          .eq('status', 'Accepted');
+
+        if (studentCount !== null) document.getElementById('stat-students').textContent = studentCount + '+';
+        if (companyCount !== null) document.getElementById('stat-companies').textContent = companyCount + '+';
+        if (placementCount !== null) document.getElementById('stat-placements').textContent = placementCount + '+';
+      } catch (error) {
+        console.error('Error fetching stats:', error);
+      }
+    }
+
+    updateStats();
+  </script>
+
+</body>
+
+</html>

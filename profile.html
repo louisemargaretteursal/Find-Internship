@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile CebuInternships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Profile page specific styles */
+    nav {
+      position: sticky;
+    }
+
+    .notif-item:hover {
+      background: #f9f9f9;
+    }
+
+    .notif-icon-sm {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .notif-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-title-sm {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.1rem;
+    }
+
+    .notif-msg-sm {
+      font-size: 0.76rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .notif-time-sm {
+      font-size: 0.68rem;
+      color: #aaa;
+      margin-top: 0.15rem;
+    }
+
+    .notif-dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c8f135;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .notif-empty-sm {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.82rem;
+      color: #999;
+      margin: 0;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #c8f135;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      color: #1a1a1a;
+    }
+
+    .btn-logout {
+      background: none;
+      border: 1px solid #e5e5e5;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #666;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-logout:hover {
+      border-color: #c8f135;
+      color: #1a1a1a;
+    }
+
+    /*  Page Layout  */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+      min-height: 100vh;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 50%, #c8f135 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: #64748b;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Onboarding Banner */
+    .onboarding-banner {
+      background: linear-gradient(135deg, #c8f135 0%, #d9f55f 100%);
+      border-radius: 20px;
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      box-shadow: 0 8px 32px rgba(200, 241, 53, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .onboarding-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) scale(1.05);
+      }
+    }
+
+    .onboarding-banner.show {
+      display: flex;
+    }
+
+    .onboarding-banner-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #1a1a1a;
+      letter-spacing: -0.3px;
+    }
+
+    .onboarding-banner-content p {
+      font-size: 0.9rem;
+      color: #2a2a2a;
+      font-weight: 500;
+    }
+
+    .onboarding-progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .completion-bar {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .completion-progress {
+      background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 100%);
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .completion-progress::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .completion-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    /*  Two-column Layout  */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /*  Sidebar  */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Profile identity card */
+    .identity-card {
+      padding: 2.25rem 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .identity-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200, 241, 53, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .profile-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c8f135 0%, #d9f55f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0 auto;
+      letter-spacing: -1px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(200, 241, 53, 0.3);
+      border: 4px solid white;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .avatar-wrapper:hover .profile-avatar {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(200, 241, 53, 0.4);
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      gap: 0.15rem;
+    }
+
+    .avatar-wrapper:hover .avatar-overlay {
+      opacity: 1;
+    }
+
+    .avatar-overlay span {
+      font-size: 1.2rem;
+    }
+
+    .avatar-overlay small {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 24px;
+      height: 24px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      border: 2px solid #fff;
+      transition: background 0.2s;
+    }
+
+    .avatar-wrapper:hover .avatar-badge {
+      background: #c8f135;
+      color: #1a1a1a;
+    }
+
+    .avatar-uploading .profile-avatar {
+      filter: brightness(0.6);
+    }
+
+    .avatar-uploading .avatar-badge {
+      animation: spin 0.8s linear infinite;
+      font-size: 0.75rem;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .identity-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .identity-email {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 0.75rem;
+      word-break: break-all;
+    }
+
+    .identity-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+    }
+
+    .badge-year {
+      background: #f0fde0;
+      color: #4a7a00;
+    }
+
+    .badge-course {
+      background: #e8f4fd;
+      color: #1a5fa6;
+    }
+
+    /* Completeness card */
+    .completeness-card {
+      padding: 1.5rem;
+    }
+
+    .completeness-card h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .circle-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .circle-progress {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .circle-progress svg {
+      transform: rotate(-90deg);
+      width: 68px;
+      height: 68px;
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: #f0f0f0;
+      stroke-width: 5;
+    }
+
+    .circle-fill {
+      fill: none;
+      stroke: #c8f135;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 175.9;
+      stroke-dashoffset: 175.9;
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    .circle-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-pct {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .circle-sub {
+      font-size: 0.55rem;
+      color: #888;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .completeness-desc {
+      flex: 1;
+    }
+
+    .completeness-desc strong {
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .completeness-desc span {
+      font-size: 0.78rem;
+      color: #666;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: #444;
+    }
+
+    .check-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #e0e0e0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      color: transparent;
+    }
+
+    .check-icon.done {
+      background: #c8f135;
+      border-color: #c8f135;
+      color: #1a1a1a;
+    }
+
+    /* Quick links card */
+    .quick-links-card {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .quick-links-card h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 0.85rem;
+      color: #444;
+    }
+
+    .quick-link-item:last-child {
+      border-bottom: none;
+    }
+
+    .quick-link-item .icon {
+      font-size: 1rem;
+    }
+
+    .quick-link-item a {
+      color: #1a1a1a;
+      text-decoration: none;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 160px;
+    }
+
+    .quick-link-item a:hover {
+      color: #555;
+      text-decoration: underline;
+    }
+
+    .quick-link-empty {
+      color: #bbb;
+      font-style: italic;
+    }
+
+    /*  Main Form Area  */
+    .form-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .section-card {
+      padding: 1.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #f5fce8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.78rem;
+      color: #888;
+      font-weight: 400;
+    }
+
+    /* Form elements */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    label .optional {
+      font-weight: 400;
+      color: #aaa;
+      margin-left: 0.3rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.875rem;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      background: #fafafa;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #c8f135;
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      padding-right: 2.25rem;
+    }
+
+    .input-hint {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    /* Skills tag input */
+    .skills-container {
+      border: 1.5px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fafafa;
+      padding: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      min-height: 48px;
+      cursor: text;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .skills-container:focus-within {
+      border-color: #c8f135;
+      background: #ffffff;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f0fde0;
+      color: #3a6200;
+      border: 1px solid #c8f135;
+      border-radius: 20px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .skill-tag button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #3a6200;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .skill-tag button:hover {
+      color: #c00;
+    }
+
+    .skill-input {
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 0.88rem;
+      min-width: 120px;
+      flex: 1;
+      padding: 0.2rem 0.3rem;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+    }
+
+    #skills {
+      display: none;
+    }
+
+    /* Resume upload zone */
+    .resume-zone {
+      border: 2px dashed #e5e5e5;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .resume-zone:hover,
+    .resume-zone.dragover {
+      border-color: #c8f135;
+      background: #f9feee;
+    }
+
+    .resume-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .resume-zone-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .resume-zone-text {
+      font-size: 0.88rem;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .resume-zone-hint {
+      font-size: 0.76rem;
+      color: #999;
+      margin-top: 0.25rem;
+    }
+
+    .resume-current {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f0fde0;
+      border: 1px solid #c8f135;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .resume-current-icon {
+      font-size: 1.4rem;
+    }
+
+    .resume-current-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .resume-current-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .resume-current-info a {
+      color: #4a7a00;
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+
+    .resume-current-info a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-current-actions {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+
+    .resume-action-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.2;
+    }
+
+    .resume-cancel-btn {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .resume-delete-btn {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #9f1239;
+    }
+
+    /* Message banners */
+    #message-area {
+      margin-bottom: 0.25rem;
+    }
+
+    .success-msg {
+      background: #f0fde0;
+      border: 1px solid #c8f135;
+      color: #2a5200;
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .error-msg {
+      background: #fff2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Save bar */
+    .save-bar {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .save-bar-info {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .save-bar-info strong {
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+
+    .save-bar-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.65rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #c8f135;
+      color: #1a1a1a;
+    }
+
+    .btn-primary:hover {
+      background: #d4f548;
+    }
+
+    .btn-primary:disabled {
+      background: #e5e5e5;
+      color: #999;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .skip-link {
+      display: none;
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    .skip-link.show {
+      display: block;
+    }
+
+    .skip-link a {
+      color: #555;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /*  Responsive  */
+    @media (max-width: 900px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .identity-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 1rem 1rem 5.5rem;
+      }
+
+      nav {
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      .btn-logout {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        padding: 1.25rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.5rem;
+      }
+
+      /* Onboarding banner stacks */
+      .onboarding-banner {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem;
+      }
+
+      .onboarding-banner-content h3 {
+        font-size: 1rem;
+      }
+
+      .onboarding-banner-content p {
+        font-size: 0.82rem;
+      }
+
+      /* Save bar stacks */
+      .save-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+
+      .save-bar-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .save-bar-actions .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Identity card tighter */
+      .identity-card {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .profile-avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2rem;
+      }
+
+      .identity-name {
+        font-size: 1rem;
+      }
+
+      /* Skills input min-width */
+      .skill-input {
+        min-width: 80px;
+      }
+    }
+
+    /* Small phones (≤480px) */
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 0.75rem 0.75rem 5.5rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.25rem;
+      }
+
+      .page-header p {
+        font-size: 0.85rem;
+      }
+
+      .section-card {
+        padding: 1rem;
+      }
+
+      .section-header {
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-size: 0.9rem;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+        /* prevents iOS zoom */
+        padding: 0.6rem 0.75rem;
+      }
+
+      /* Resume zone */
+      .resume-zone {
+        padding: 1rem;
+      }
+
+      .resume-zone-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .resume-zone-text {
+        font-size: 0.82rem;
+      }
+
+      /* profile avatar */
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 1.75rem;
+      }
+
+      .identity-card {
+        padding: 1.25rem 1rem;
+      }
+
+      /* Save bar */
+      .save-bar {
+        border-radius: 10px;
+      }
+    }
+
+    /* Disable hover lift on touch devices */
+    @media (hover: none) {
+      .card:hover {
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      }
+    }
+
+    /* ── Success Modal ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInBg 0.2s ease;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    @keyframes fadeInBg {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-check {
+      width: 64px;
+      height: 64px;
+      background: #c8f135;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin: 0 auto 1.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-btn {
+      background: #c8f135;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .modal-btn:hover {
+      background: #d4f548;
+    }
+
+    /* Notification Modal */
+    .notif-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-modal-backdrop.show {
+      display: flex;
+    }
+
+    .notif-modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .notif-modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .notif-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .notif-modal-close:hover {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .notif-modal-body {
+      padding: 1.5rem;
+    }
+
+    .notif-modal-icon {
+      width: 48px;
+      height: 48px;
+      background: #f5fce8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: #3a7a00;
+    }
+
+    .notif-modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .notif-modal-message {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .notif-modal-time {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .notif-modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notif-modal-btn-secondary {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f5f5f5;
+      color: #555;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .notif-modal-btn-secondary:hover {
+      background: #e5e5e5;
+    }
+
+    .notif-modal-btn-primary {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #c8f135;
+      color: #1a1a1a;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .notif-modal-btn-primary:hover {
+      background: #b8e125;
+    }
+
+    /* ── Added: Delete button style (matches companies.html) ── */
+    .notif-modal-btn-delete {
+      padding: 0.65rem 1.25rem;
+      border: 1.5px solid #fca5a5;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fff0f0;
+      color: #b91c1c;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .notif-modal-btn-delete:hover {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #b91c1c;
+    }
+
+    /* Page Loading Overlay */
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #f0f0f0;
+      border-top-color: #c8f135;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-text {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page Loading Overlay -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading profile...</div>
+  </div>
+
+  <nav>
+    <a href="profile.html" class="logo">Cebu<span>Internships<span></a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="companies.html">Jobs</a>
+      <a href="profile.html" class="active">Profile</a>
+      <div class="nav-user">
+        <div class="notif-wrap" id="notif-wrap">
+          <button class="notif-btn" id="notif-btn" title="Notifications"><svg width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-dropdown-header">
+              <span>Notifications</span>
+              <button class="notif-mark-all" id="notif-mark-all">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <p class="notif-empty-sm">No notifications yet</p>
+            </div>
+          </div>
+        </div>
+        <div class="user-avatar" id="user-avatar">U</div>
+        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <h1>My Profile</h1>
+      <p>Keep your information up to date to get better internship matches.</p>
+    </div>
+
+    <!-- Onboarding Banner -->
+    <div class="onboarding-banner" id="onboarding-banner">
+      <div class="onboarding-banner-content">
+        <h3>Welcome to CebuInternships!</h3>
+        <p>Complete your profile to unlock all features and start applying.</p>
+      </div>
+      <div class="onboarding-progress-wrap">
+        <div class="completion-bar">
+          <div class="completion-progress" id="completion-progress" style="width:0%"></div>
+        </div>
+        <div class="completion-text" id="completion-text">Calculating...</div>
+      </div>
+    </div>
+
+    <div id="message-area"></div>
+
+    <div class="profile-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Identity Card -->
+        <div class="card identity-card">
+          <label class="avatar-wrapper" id="avatar-wrapper" title="Change profile picture">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div class="avatar-overlay">
+              <span><svg width="28" height="28" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg></span>
+              <small>Change</small>
+            </div>
+            <div class="avatar-badge" id="avatar-badge"><svg width="14" height="14" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path
+                  d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+              </svg></div>
+            <input type="file" id="avatar-file" accept="image/jpeg,image/png,image/webp" style="display:none" />
+          </label>
+          <div class="identity-name" id="profile-name">Loading...</div>
+          <div class="identity-email" id="profile-email"></div>
+          <div class="identity-badges" id="identity-badges"></div>
+        </div>
+
+        <!-- Completeness Card -->
+        <div class="card completeness-card">
+          <h3>Profile Strength</h3>
+          <div class="circle-progress-wrap">
+            <div class="circle-progress">
+              <svg viewBox="0 0 68 68">
+                <circle class="circle-bg" cx="34" cy="34" r="28" />
+                <circle class="circle-fill" id="circle-fill" cx="34" cy="34" r="28" />
+              </svg>
+              <div class="circle-label">
+                <span class="circle-pct" id="circle-pct">0%</span>
+                <span class="circle-sub">done</span>
+              </div>
+            </div>
+            <div class="completeness-desc">
+              <strong id="completeness-label">Getting started</strong>
+              <span id="completeness-hint">Fill in the fields below</span>
+            </div>
+          </div>
+          <ul class="checklist">
+            <li><span class="check-icon" id="chk-name"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Full name</li>
+            <li><span class="check-icon" id="chk-contact"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Contact number</li>
+            <li><span class="check-icon" id="chk-university"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>University</li>
+            <li><span class="check-icon" id="chk-course"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Course &amp; year</li>
+            <li><span class="check-icon" id="chk-gwa"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>GWA / Grade</li>
+            <li><span class="check-icon" id="chk-skills"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Skills</li>
+            <li><span class="check-icon" id="chk-interests"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Career interests</li>
+            <li><span class="check-icon" id="chk-resume"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg></span>Resume uploaded</li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card quick-links-card">
+          <h3>Quick Links</h3>
+          <div id="ql-resume" class="quick-link-item">
+            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg></span>
+            <span class="quick-link-empty">No resume uploaded</span>
+          </div>
+          <div id="ql-portfolio" class="quick-link-item">
+            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg></span>
+            <span class="quick-link-empty">No portfolio link</span>
+          </div>
+          <div id="ql-linkedin" class="quick-link-item">
+            <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+                <path d="M14 9v12" />
+                <path d="M22 15c0-3.3-2.7-6-6-6-1.6 0-3 .6-4 1.7V9" />
+              </svg></span>
+            <span class="quick-link-empty">No LinkedIn link</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Main Form -->
+      <main class="form-area">
+        <form id="profile-form" onsubmit="handleSaveProfile(event)">
+
+          <!-- 1. Personal Information -->
+          <div class="card section-card">
+            <div class="section-header">
+              <div class="section-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg></div>
+              <div>
+                <div class="section-title">Personal Information</div>
+                <div class="section-subtitle">Basic contact details</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" placeholder="e.g. Maria Santos" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-id">Student ID <span class="optional">(optional)</span></label>
+                <input type="text" id="student-id" placeholder="e.g. 20-1234-567" />
+              </div>
+              <div class="form-group">
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact" placeholder="e.g. 09XX XXX XXXX" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Academic Information -->
+          <div class="card section-card">
+            <div class="section-header">
+              <div class="section-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg></div>
+              <div>
+                <div class="section-title">Academic Information</div>
+                <div class="section-subtitle">Your school and program details</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem">
+              <label for="university">University / School</label>
+              <input type="text" id="university" placeholder="e.g. University of Cebu" />
+            </div>
+
+            <div class="form-row" style="margin-bottom:1rem">
+              <div class="form-group">
+                <label for="course">Course / Program</label>
+                <input type="text" id="course" placeholder="e.g. BS Computer Science" />
+              </div>
+              <div class="form-group">
+                <label for="year">Year Level</label>
+                <select id="year">
+                  <option value="">Select year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gwa">GWA / Current Grade <span class="optional">(optional)</span></label>
+                <input type="number" id="gwa" placeholder="e.g. 1.75" min="1" max="5" step="0.01" />
+                <span class="input-hint">On a 1.0 to 5.0 scale</span>
+              </div>
+              <div class="form-group">
+                <label for="ojt-hours">OJT Required Hours <span class="optional">(optional)</span></label>
+                <input type="number" id="ojt-hours" placeholder="e.g. 486" min="0" step="1" />
+                <span class="input-hint">Total hours required by your school</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Professional Profile -->
+          <div class="card section-card">
+            <div class="section-header">
+              <div class="section-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg></div>
+              <div>
+                <div class="section-title">Professional Profile</div>
+                <div class="section-subtitle">Links and career goals</div>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:1rem">
+              <div class="form-group">
+                <label for="linkedin">LinkedIn URL <span class="optional">(optional)</span></label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname" />
+              </div>
+              <div class="form-group">
+                <label for="portfolio">Portfolio / Website <span class="optional">(optional)</span></label>
+                <input type="url" id="portfolio" placeholder="https://yourportfolio.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="interests">Career Interests</label>
+              <textarea id="interests"
+                placeholder="Describe your career goals and what kind of internship you are looking for..."></textarea>
+            </div>
+          </div>
+
+          <!-- 4. Skills -->
+          <div class="card section-card">
+            <div class="section-header">
+              <div class="section-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg></div>
+              <div>
+                <div class="section-title">Skills</div>
+                <div class="section-subtitle">Type a skill and press Enter or comma to add it</div>
+              </div>
+            </div>
+
+            <div class="skills-container" id="skills-container"
+              onclick="document.getElementById('skill-input').focus()">
+              <input type="text" id="skill-input" class="skill-input" placeholder="e.g. JavaScript, Figma, MS Excel..."
+                autocomplete="off" />
+            </div>
+            <input type="hidden" id="skills" />
+          </div>
+
+          <!-- 5. Resume -->
+          <div class="card section-card">
+            <div class="section-header">
+              <div class="section-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg></div>
+              <div>
+                <div class="section-title">Resume</div>
+                <div class="section-subtitle">PDF, DOC, or DOCX max 5 MB</div>
+              </div>
+            </div>
+
+            <div class="resume-zone" id="resume-zone">
+              <input type="file" id="resume-file" accept=".pdf,.doc,.docx" />
+              <div class="resume-zone-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></div>
+              <div class="resume-zone-text">Drag and drop your resume here, or click to browse</div>
+              <div class="resume-zone-hint">Supported: PDF, DOC, DOCX</div>
+            </div>
+
+            <div id="resume-status"></div>
+          </div>
+
+          <!-- Save Bar -->
+          <div class="save-bar">
+            <div class="save-bar-info">
+              <strong>Save your changes</strong> keeping your profile current improves your matches.
+            </div>
+            <div class="save-bar-actions">
+              <div class="skip-link" id="skip-onboarding">
+                <a onclick="skipToOnboarding()">Skip for now</a>
+              </div>
+              <button type="submit" class="btn btn-primary" id="save-btn">Save Changes</button>
+            </div>
+          </div>
+
+        </form>
+      </main>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth, getUserProfile, updateUserProfile, uploadResume, deleteResume, uploadProfilePhoto } from './supabase-auth.js';
+    import { supabase } from './supabase-init.js';
+
+    let currentUser = null;
+    let hasResume = false;
+    let currentResumeUrl = '';
+
+    // ── Avatar upload ──
+    function setAvatarPhoto(url) {
+      const el = document.getElementById('profile-avatar');
+      el.textContent = '';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Profile photo';
+      el.appendChild(img);
+    }
+
+    document.getElementById('avatar-file').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 3 * 1024 * 1024) {
+        showMessage('Photo too large. Please use an image under 3 MB.', 'error');
+        return;
+      }
+
+      const wrapper = document.getElementById('avatar-wrapper');
+      const badge = document.getElementById('avatar-badge');
+      wrapper.classList.add('avatar-uploading');
+      badge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>';
+
+      // Optimistic local preview
+      const localUrl = URL.createObjectURL(file);
+      setAvatarPhoto(localUrl);
+
+      try {
+        const result = await uploadProfilePhoto(currentUser.id, file);
+        if (!result.success) throw new Error(result.error || 'Upload failed.');
+        // Replace blob URL with permanent URL
+        setAvatarPhoto(result.url);
+        URL.revokeObjectURL(localUrl);
+        showMessage('Profile photo updated!', 'success');
+      } catch (err) {
+        console.error('Avatar upload error:', err);
+        // Revert to initial on failure (first name only)
+        const profileName = document.getElementById('profile-name').textContent;
+        const firstNameInitial = profileName && profileName !== 'Loading...'
+          ? profileName.trim().charAt(0).toUpperCase()
+          : 'U';
+        document.getElementById('profile-avatar').innerHTML = firstNameInitial;
+        showMessage('Could not upload photo: ' + err.message, 'error');
+      } finally {
+        wrapper.classList.remove('avatar-uploading');
+        badge.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+        e.target.value = '';
+      }
+    });
+
+    const FIELDS = [
+      { id: 'full-name', chkId: 'chk-name' },
+      { id: 'contact', chkId: 'chk-contact' },
+      { id: 'university', chkId: 'chk-university' },
+      { id: 'gwa', chkId: 'chk-gwa' },
+      { id: 'skills', chkId: 'chk-skills' },
+      { id: 'interests', chkId: 'chk-interests' },
+    ];
+
+    //  Load Profile 
+    async function loadProfile() {
+      try {
+        currentUser = await requireAuth();
+        const profile = await getUserProfile(currentUser.id);
+        if (profile && profile.role === 'employer') {
+          window.location.href = 'employer-dashboard.html';
+          return;
+        }
+
+        if (profile) {
+          const firstNameInitial = profile.full_name
+            ? profile.full_name.trim().charAt(0).toUpperCase()
+            : (currentUser.email?.charAt(0).toUpperCase() || 'U');
+
+          if (profile.photo_url) {
+            setAvatarPhoto(profile.photo_url);
+          } else {
+            document.getElementById('profile-avatar').textContent = firstNameInitial;
+          }
+
+          // Update user avatar in nav (show photo or initial)
+          const userNavAvatar = document.getElementById('user-avatar');
+          if (userNavAvatar) {
+            if (profile.photo_url) {
+              userNavAvatar.style.backgroundImage = `url(${profile.photo_url})`;
+              userNavAvatar.textContent = '';
+            } else {
+              userNavAvatar.style.backgroundImage = '';
+              userNavAvatar.textContent = firstNameInitial;
+            }
+          }
+
+          document.getElementById('profile-name').textContent = profile.full_name || 'Student';
+          document.getElementById('profile-email').textContent = profile.email || currentUser.email || '';
+
+          updateIdentityBadges(profile.course, profile.year);
+
+          setValue('full-name', profile.full_name);
+          setValue('student-id', profile.student_id);
+          setValue('contact', profile.contact);
+          setValue('university', profile.university);
+          setValue('course', profile.course);
+          setValue('year', profile.year);
+          setValue('gwa', profile.gwa);
+          setValue('ojt-hours', profile.ojt_hours);
+          setValue('linkedin', profile.linkedin);
+          setValue('portfolio', profile.portfolio);
+          setValue('interests', profile.interests);
+
+          if (profile.skills && profile.skills.length) {
+            const arr = Array.isArray(profile.skills) ? profile.skills : profile.skills.split(',').map(s => s.trim());
+            arr.filter(Boolean).forEach(addSkillTag);
+            syncSkillsInput();
+          }
+
+          if (profile.resume_url) {
+            hasResume = true;
+            currentResumeUrl = profile.resume_url;
+            renderResumeStatus(profile.resume_url);
+            updateQuickLink('ql-resume', '', profile.resume_url, 'View Resume');
+          }
+
+          if (profile.portfolio) updateQuickLink('ql-portfolio', '', profile.portfolio, shortenUrl(profile.portfolio));
+          if (profile.linkedin) updateQuickLink('ql-linkedin', '', profile.linkedin, shortenUrl(profile.linkedin));
+        }
+
+        updateCompleteness();
+      } catch (error) {
+        console.error('Error loading profile:', error);
+        showMessage('Error loading profile. Please refresh.', 'error');
+      }
+    }
+
+    function setValue(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.value = val;
+    }
+
+    function updateIdentityBadges(course, year) {
+      const wrap = document.getElementById('identity-badges');
+      wrap.innerHTML = '';
+      if (year) {
+        const yb = document.createElement('span');
+        yb.className = 'badge badge-year';
+        const ord = ['th', 'st', 'nd', 'rd'];
+        const v = year % 100;
+        const suffix = ord[(v - 20) % 10] || ord[v] || ord[0];
+        yb.textContent = year + suffix + ' Year';
+        wrap.appendChild(yb);
+      }
+      if (course) {
+        const cb = document.createElement('span');
+        cb.className = 'badge badge-course';
+        cb.textContent = course.length > 20 ? course.slice(0, 20) + '...' : course;
+        wrap.appendChild(cb);
+      }
+    }
+
+    function shortenUrl(url) {
+      try { return new URL(url).hostname.replace('www.', ''); } catch { return url; }
+    }
+
+    function updateQuickLink(id, icon, href, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let svgIcon = icon;
+      if (id === 'ql-resume') {
+        svgIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
+      } else if (id === 'ql-portfolio') {
+        svgIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+      } else if (id === 'ql-linkedin') {
+        svgIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M14 9v12"/><path d="M22 15c0-3.3-2.7-6-6-6-1.6 0-3 .6-4 1.7V9"/></svg>';
+      }
+      el.innerHTML = '<span class="icon">' + svgIcon + '</span><a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
+    }
+
+    function renderResumeStatus(url) {
+      document.getElementById('resume-status').innerHTML =
+        '<div class="resume-current">' +
+        '<span class="resume-current-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4a7a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>' +
+        '<div class="resume-current-info">' +
+        '<strong>Resume on file</strong>' +
+        '<a href="' + url + '" target="_blank" rel="noopener noreferrer">View current resume →</a>' +
+        '<div class="resume-current-actions">' +
+        '<button type="button" class="resume-action-btn resume-delete-btn" data-action="delete-resume">Delete resume</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
+    }
+
+    function renderPendingResumeStatus(file) {
+      const mb = (file.size / 1024 / 1024).toFixed(2);
+      const previousResumeNote = hasResume
+        ? '<span style="color:#64748b;font-size:0.76rem;display:block;margin-top:0.2rem;">Your current resume stays active until you save changes.</span>'
+        : '';
+
+      document.getElementById('resume-status').innerHTML =
+        '<div class="resume-current" style="background:#e8f4fd;border-color:#93c5fd;">' +
+        '<span class="resume-current-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a5fa6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>' +
+        '<div class="resume-current-info">' +
+        '<strong>' + file.name + '</strong>' +
+        '<span style="color:#1a5fa6;font-size:0.78rem;">' + mb + ' MB → ready to upload</span>' +
+        previousResumeNote +
+        '<div class="resume-current-actions">' +
+        '<button type="button" class="resume-action-btn resume-cancel-btn" data-action="cancel-resume-selection">Cancel selection</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>';
+    }
+
+    function clearResumeStatus() {
+      document.getElementById('resume-status').innerHTML = '';
+    }
+
+    function setResumeQuickLinkEmpty() {
+      const el = document.getElementById('ql-resume');
+      if (!el) return;
+      el.innerHTML =
+        '<span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>' +
+        '<span class="quick-link-empty">No resume uploaded</span>';
+    }
+
+    //  Skills Tag Logic 
+    const skillTags = new Set();
+
+    function addSkillTag(skill) {
+      const s = skill.trim();
+      if (!s || skillTags.has(s.toLowerCase())) return;
+      skillTags.add(s.toLowerCase());
+
+      const tag = document.createElement('span');
+      tag.className = 'skill-tag';
+      tag.dataset.value = s;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.setAttribute('aria-label', 'Remove ' + s);
+      removeBtn.innerHTML = '&times;';
+      removeBtn.onclick = function () {
+        skillTags.delete(tag.dataset.value.toLowerCase());
+        tag.remove();
+        syncSkillsInput();
+        updateCompleteness();
+      };
+
+      tag.appendChild(document.createTextNode(s));
+      tag.appendChild(removeBtn);
+
+      const inputEl = document.getElementById('skill-input');
+      document.getElementById('skills-container').insertBefore(tag, inputEl);
+      syncSkillsInput();
+      updateCompleteness();
+    }
+
+    function syncSkillsInput() {
+      const vals = [...document.querySelectorAll('#skills-container .skill-tag')].map(t => t.dataset.value);
+      document.getElementById('skills').value = vals.join(', ');
+    }
+
+    document.getElementById('skill-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const val = e.target.value.replace(',', '').trim();
+        if (val) addSkillTag(val);
+        e.target.value = '';
+      } else if (e.key === 'Backspace' && e.target.value === '') {
+        const tags = document.querySelectorAll('#skills-container .skill-tag');
+        if (tags.length) {
+          const last = tags[tags.length - 1];
+          skillTags.delete(last.dataset.value.toLowerCase());
+          last.remove();
+          syncSkillsInput();
+          updateCompleteness();
+        }
+      }
+    });
+
+    document.getElementById('skill-input').addEventListener('blur', function (e) {
+      const val = e.target.value.trim();
+      if (val) { addSkillTag(val); e.target.value = ''; }
+    });
+
+    //  Resume Drag and Drop 
+    const resumeZone = document.getElementById('resume-zone');
+    resumeZone.addEventListener('dragover', function (e) { e.preventDefault(); resumeZone.classList.add('dragover'); });
+    resumeZone.addEventListener('dragleave', function () { resumeZone.classList.remove('dragover'); });
+    resumeZone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      resumeZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) showNewFilePreview(file);
+    });
+
+    document.getElementById('resume-file').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (file) showNewFilePreview(file);
+    });
+
+    function showNewFilePreview(file) {
+      renderPendingResumeStatus(file);
+      updateCompleteness();
+    }
+
+    document.getElementById('resume-status').addEventListener('click', async function (e) {
+      const actionBtn = e.target.closest('button[data-action]');
+      if (!actionBtn) return;
+
+      const action = actionBtn.dataset.action;
+
+      if (action === 'cancel-resume-selection') {
+        document.getElementById('resume-file').value = '';
+        if (hasResume && currentResumeUrl) {
+          renderResumeStatus(currentResumeUrl);
+        } else {
+          clearResumeStatus();
+        }
+        showMessage('Resume selection canceled.', 'success');
+        updateCompleteness();
+        return;
+      }
+
+      if (action === 'delete-resume') {
+        if (!hasResume) return;
+        const ok = confirm('Delete your current resume? You can upload an updated one anytime.');
+        if (!ok) return;
+
+        actionBtn.disabled = true;
+        actionBtn.textContent = 'Deleting...';
+
+        try {
+          const result = await deleteResume(currentUser.id, currentResumeUrl);
+          if (!result.success) throw new Error(result.error || 'Unable to delete resume.');
+
+          hasResume = false;
+          currentResumeUrl = '';
+          document.getElementById('resume-file').value = '';
+          clearResumeStatus();
+          setResumeQuickLinkEmpty();
+          showMessage('Resume deleted. You can upload a new one now.', 'success');
+          updateCompleteness();
+        } catch (err) {
+          actionBtn.disabled = false;
+          actionBtn.textContent = 'Delete resume';
+          showMessage(err.message, 'error');
+        }
+      }
+    });
+
+    //  Completeness 
+    function calculateCompleteness() {
+      let count = 0;
+
+      FIELDS.forEach(function (f) {
+        const el = document.getElementById(f.id);
+        const filled = el && el.value && el.value.trim() !== '';
+        const chk = document.getElementById(f.chkId);
+        if (chk) chk.className = 'check-icon' + (filled ? ' done' : '');
+        if (filled) count++;
+      });
+
+      // course + year combo
+      const courseEl = document.getElementById('course');
+      const yearEl = document.getElementById('year');
+      const courseYearFilled = courseEl && courseEl.value && courseEl.value.trim() &&
+        yearEl && yearEl.value && yearEl.value.trim();
+      const chkCY = document.getElementById('chk-course');
+      if (chkCY) chkCY.className = 'check-icon' + (courseYearFilled ? ' done' : '');
+      if (courseYearFilled) count++;
+
+      // resume
+      const resumeFile = document.getElementById('resume-file');
+      const resumeUploaded = hasResume || (resumeFile && resumeFile.files && resumeFile.files.length > 0);
+      const chkR = document.getElementById('chk-resume');
+      if (chkR) chkR.className = 'check-icon' + (resumeUploaded ? ' done' : '');
+      if (resumeUploaded) count++;
+
+      const total = FIELDS.length + 2; // +1 course/year, +1 resume
+      return Math.round((count / total) * 100);
+    }
+
+    function updateCompleteness() {
+      const pct = calculateCompleteness();
+      const circumference = 175.9;
+      const offset = circumference - (pct / 100) * circumference;
+
+      const circle = document.getElementById('circle-fill');
+      if (circle) circle.style.strokeDashoffset = offset;
+      const pctEl = document.getElementById('circle-pct');
+      if (pctEl) pctEl.textContent = pct + '%';
+
+      const label = document.getElementById('completeness-label');
+      const hint = document.getElementById('completeness-hint');
+      if (label && hint) {
+        if (pct === 100) { label.textContent = 'Complete!'; hint.textContent = 'Great job!'; }
+        else if (pct >= 75) { label.textContent = 'Almost there'; hint.textContent = 'Just a few more fields'; }
+        else if (pct >= 50) { label.textContent = 'Looking good'; hint.textContent = 'Keep filling in details'; }
+        else if (pct >= 25) { label.textContent = 'Getting started'; hint.textContent = 'Add more to improve matches'; }
+        else { label.textContent = 'Just started'; hint.textContent = 'Fill in the fields below'; }
+      }
+
+      const bar = document.getElementById('completion-progress');
+      const text = document.getElementById('completion-text');
+      if (bar) bar.style.width = pct + '%';
+      if (text) text.textContent = 'Profile ' + pct + '% complete';
+
+      const course = document.getElementById('course') ? document.getElementById('course').value : '';
+      const year = document.getElementById('year') ? document.getElementById('year').value : '';
+      updateIdentityBadges(course, year);
+
+      const li = document.getElementById('linkedin') ? document.getElementById('linkedin').value.trim() : '';
+      const po = document.getElementById('portfolio') ? document.getElementById('portfolio').value.trim() : '';
+      if (li) {
+        updateQuickLink('ql-linkedin', '', li, shortenUrl(li));
+      } else {
+        const el = document.getElementById('ql-linkedin');
+        if (el) el.innerHTML = '<span class="icon"></span><span class="quick-link-empty">No LinkedIn link</span>';
+      }
+      if (po) {
+        updateQuickLink('ql-portfolio', '', po, shortenUrl(po));
+      } else {
+        const el = document.getElementById('ql-portfolio');
+        if (el) el.innerHTML = '<span class="icon"></span><span class="quick-link-empty">No portfolio link</span>';
+      }
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('#profile-form input, #profile-form select, #profile-form textarea').forEach(function (el) {
+        if (el.id === 'skill-input' || el.id === 'resume-file') return;
+        el.addEventListener('input', updateCompleteness);
+        el.addEventListener('change', updateCompleteness);
+      });
+    }
+
+    //  Save Profile 
+    window.handleSaveProfile = async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('save-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      try {
+        const resumeFile = document.getElementById('resume-file').files[0];
+        let resumeUrl = null;
+
+        if (resumeFile) {
+          if (resumeFile.size > 5 * 1024 * 1024) throw new Error('File too large. Max 5 MB.');
+          const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+          if (!allowed.includes(resumeFile.type)) throw new Error('Invalid file type. Please upload PDF or Word.');
+
+          btn.textContent = 'Uploading resume...';
+          const result = await uploadResume(currentUser.id, resumeFile);
+          if (!result.success) throw new Error(result.error || 'Upload failed.');
+          resumeUrl = result.url;
+          hasResume = true;
+          currentResumeUrl = resumeUrl;
+        }
+
+        btn.textContent = 'Saving...';
+        const skillsText = document.getElementById('skills').value;
+        const skillsArray = skillsText ? skillsText.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+
+        const updates = {
+          full_name: document.getElementById('full-name').value,
+          student_id: document.getElementById('student-id').value,
+          contact: document.getElementById('contact').value,
+          university: document.getElementById('university').value,
+          course: document.getElementById('course').value,
+          year: parseInt(document.getElementById('year').value) || null,
+          gwa: parseFloat(document.getElementById('gwa').value) || null,
+          ojt_hours: parseInt(document.getElementById('ojt-hours').value) || null,
+          linkedin: document.getElementById('linkedin').value,
+          portfolio: document.getElementById('portfolio').value,
+          skills: skillsArray,
+          interests: document.getElementById('interests').value,
+          updated_at: new Date().toISOString()
+        };
+
+        if (resumeUrl) updates.resume_url = resumeUrl;
+
+        const result = await updateUserProfile(currentUser.id, updates);
+        if (!result.success) throw new Error(result.error || 'Failed to update profile.');
+
+        showMessage('Profile updated successfully!', 'success');
+        window._showSuccessModal();
+
+        const name = updates.full_name;
+        if (name) {
+          const firstNameInitial = name.trim().charAt(0).toUpperCase();
+          document.getElementById('profile-avatar').textContent = firstNameInitial;
+          document.getElementById('user-avatar').textContent = firstNameInitial;
+          document.getElementById('profile-name').textContent = name;
+        }
+
+        if (resumeUrl) {
+          renderResumeStatus(resumeUrl);
+          updateQuickLink('ql-resume', '', resumeUrl, 'View Resume');
+          document.getElementById('resume-file').value = '';
+        }
+
+        updateCompleteness();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('onboarding') === 'true') {
+          btn.textContent = 'Redirecting...';
+          setTimeout(function () { window.location.href = 'dashboard.html'; }, 1500);
+        }
+      } catch (err) {
+        console.error('Save error:', err);
+        showMessage(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+      }
+    };
+
+    function showMessage(text, type) {
+      const area = document.getElementById('message-area');
+      area.innerHTML = '<div class="' + (type === 'success' ? 'success-msg' : 'error-msg') + '" style="margin-bottom:1rem">' + text + '</div>';
+      setTimeout(function () { area.innerHTML = ''; }, 5000);
+    }
+
+    //  Onboarding 
+    function checkOnboarding() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('onboarding') === 'true') {
+        document.getElementById('onboarding-banner').classList.add('show');
+        document.getElementById('skip-onboarding').classList.add('show');
+      }
+    }
+
+    window.skipToOnboarding = function () {
+      if (confirm('You can complete your profile anytime. Continue to dashboard?')) {
+        window.location.href = 'dashboard.html';
+      }
+    };
+
+    //  Logout 
+    window.handleLogout = async function () {
+      if (confirm('Are you sure you want to logout?')) {
+        if (typeof supabase !== 'undefined') await supabase.auth.signOut();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      }
+    };
+
+    // Load student notifications
+    async function loadStudentNotifications(userId) {
+      const { data } = await supabase
+        .from('notifications')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      const list = document.getElementById('notif-list');
+      const badge = document.getElementById('notif-badge');
+      if (!list || !badge) return;
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="notif-empty-sm">No notifications yet</p>';
+        badge.style.display = 'none';
+        return;
+      }
+
+      const unread = data.filter(n => !n.is_read).length;
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : unread;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      const getSvgIcon = (type) => {
+        const svgs = {
+          status_update: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+          new_application: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+          general: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+        };
+        return svgs[type] || svgs.general;
+      };
+
+      list.innerHTML = data.map(n => {
+        const time = notifTimeAgo(n.created_at);
+        return `<div class="notif-item${n.is_read ? '' : ' unread'}" data-id="${n.id}" data-type="${n.type || 'general'}" data-title="${n.title || ''}" data-message="${n.message || ''}" data-time="${n.created_at || ''}" data-link="${n.link || ''}" style="cursor: pointer;">
+        <div class="notif-icon-sm">${getSvgIcon(n.type)}</div>
+        <div class="notif-content">
+          <div class="notif-title-sm">${n.title}</div>
+          <div class="notif-msg-sm">${n.message || ''}</div>
+          <div class="notif-time-sm">${time}</div>
+        </div>
+        ${n.is_read ? '' : '<div class="notif-dot-sm"></div>'}
+      </div>`;
+      }).join('');
+
+      list.querySelectorAll('.notif-item').forEach(item => {
+        item.addEventListener('click', async () => {
+          const notifId = item.dataset.id;
+          const type = item.dataset.type;
+          const title = item.dataset.title;
+          const message = item.dataset.message;
+          const time = item.dataset.time;
+          const link = item.dataset.link;
+
+          // Mark as read
+          await supabase.from('notifications').update({ is_read: true }).eq('id', notifId);
+
+          // Store current notification ID for delete handler
+          window._currentNotifId = notifId;
+
+          // Show modal with notification details
+          showNotificationModal(type, title, message, time, link);
+
+          // Refresh notifications to update UI
+          await loadStudentNotifications(userId);
+
+          // Close notification dropdown
+          document.getElementById('notif-wrap')?.classList.remove('open');
+        });
+      });
+
+      window._loadStudentNotifs = async () => await loadStudentNotifications(userId);
+    }
+
+    function notifTimeAgo(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return mins + 'm ago';
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + 'h ago';
+      return Math.floor(hrs / 24) + 'd ago';
+    }
+
+    // Show notification modal
+    function showNotificationModal(type, title, message, time, link) {
+      const getSvgIconLarge = (type) => {
+        const svgs = {
+          status_update: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+          new_application: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+          general: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+        };
+        return svgs[type] || svgs.general;
+      };
+
+      const iconEl = document.getElementById('notif-modal-icon');
+      const titleEl = document.getElementById('notif-modal-title');
+      const messageEl = document.getElementById('notif-modal-message');
+      const timeEl = document.getElementById('notif-modal-time');
+
+      if (iconEl) iconEl.innerHTML = getSvgIconLarge(type);
+      if (titleEl) titleEl.textContent = title;
+      if (messageEl) messageEl.textContent = message;
+      if (timeEl) timeEl.textContent = notifTimeAgo(time);
+
+      const backdrop = document.getElementById('notif-modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.add('show');
+      }
+    }
+
+    //  Init 
+    loadProfile().then(function () {
+      attachListeners();
+      updateCompleteness();
+      if (currentUser) {
+        loadStudentNotifications(currentUser.id);
+      }
+      // Hide page loader
+      setTimeout(() => {
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('hidden');
+      }, 100);
+    }).catch(function (error) {
+      // Hide loader even on error
+      const loader = document.getElementById('page-loader');
+      if (loader) loader.classList.add('hidden');
+    });
+    checkOnboarding();
+
+    // ── Success Modal ──
+    window.closeSuccessModal = function () {
+      document.getElementById('success-modal').classList.remove('show');
+    };
+
+    function showSuccessModal() {
+      document.getElementById('success-modal').classList.add('show');
+    }
+
+    // Close on backdrop click
+    document.getElementById('success-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeSuccessModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSuccessModal();
+    });
+
+    // Expose so handleSaveProfile can call it
+    window._showSuccessModal = showSuccessModal;
+  </script>
+
+  <script>
+    // Notification bell toggle
+    document.getElementById('notif-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('notif-wrap').classList.toggle('open');
+    });
+    document.getElementById('notif-dropdown').addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+      document.getElementById('notif-wrap').classList.remove('open');
+    });
+    document.getElementById('notif-mark-all').addEventListener('click', function () {
+      import('./supabase-init.js').then(({ supabase }) => {
+        import('./supabase-auth.js').then(({ getCurrentUser }) => {
+          getCurrentUser().then(user => {
+            if (!user) return;
+            supabase.from('notifications')
+              .update({ is_read: true })
+              .eq('user_id', user.id)
+              .eq('is_read', false)
+              .then(() => { if (window._loadStudentNotifs) window._loadStudentNotifs(); });
+          });
+        });
+      });
+    });
+  </script>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="success-modal">
+    <div class="modal">
+      <div class="modal-check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg></div>
+      <div class="modal-title">Changes Saved!</div>
+      <div class="modal-body">Your profile has been updated successfully.</div>
+      <button class="modal-btn" onclick="closeSuccessModal()">Got it</button>
+    </div>
+  </div>
+
+  <!-- Notification Detail Modal -->
+  <div id="notif-modal-backdrop" class="notif-modal-backdrop">
+    <div class="notif-modal">
+      <div class="notif-modal-header">
+        <h2>Notification</h2>
+        <button id="notif-modal-close" class="notif-modal-close">&times;</button>
+      </div>
+      <div class="notif-modal-body">
+        <div id="notif-modal-icon" class="notif-modal-icon"></div>
+        <div id="notif-modal-title" class="notif-modal-title"></div>
+        <div id="notif-modal-message" class="notif-modal-message"></div>
+        <div id="notif-modal-time" class="notif-modal-time"></div>
+      </div>
+      <div class="notif-modal-footer">
+        <button id="notif-modal-delete" class="notif-modal-btn-delete">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+          Delete
+        </button>
+        <button id="notif-modal-dismiss" class="notif-modal-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Notification modal close handlers
+    function closeNotifModal() {
+      document.getElementById('notif-modal-backdrop')?.classList.remove('show');
+    }
+
+    document.getElementById('notif-modal-close')?.addEventListener('click', closeNotifModal);
+    document.getElementById('notif-modal-dismiss')?.addEventListener('click', closeNotifModal);
+    document.getElementById('notif-modal-backdrop')?.addEventListener('click', function (e) {
+      if (e.target === this) closeNotifModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('notif-modal-backdrop')?.classList.contains('show')) {
+        closeNotifModal();
+      }
+    });
+
+    // Delete notification handler
+    document.getElementById('notif-modal-delete')?.addEventListener('click', async function () {
+      if (!window._currentNotifId) return;
+      if (!confirm('Delete this notification?')) return;
+
+      const { supabase } = await import('./supabase-init.js');
+      const { error } = await supabase
+        .from('notifications')
+        .delete()
+        .eq('id', window._currentNotifId);
+
+      if (error) {
+        alert('Error deleting notification: ' + error.message);
+        return;
+      }
+
+      closeNotifModal();
+      if (window._loadStudentNotifs) window._loadStudentNotifs();
+    });
+  </script>
+
+</body>
+
+</html>

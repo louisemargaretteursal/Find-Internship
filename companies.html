@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Jobs — CebuInternships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="enhanced-search.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Companies/Jobs page specific styles */
+    .notif-icon-sm {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .notif-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-title-sm {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.1rem;
+    }
+
+    .notif-msg-sm {
+      font-size: 0.76rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .notif-time-sm {
+      font-size: 0.68rem;
+      color: #aaa;
+      margin-top: 0.15rem;
+    }
+
+    .notif-dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c8f135;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .notif-empty-sm {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.82rem;
+      color: #999;
+      margin: 0;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #c8f135;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      color: #1a1a1a;
+    }
+
+    .btn-logout {
+      background: none;
+      border: 1px solid #e5e5e5;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #666;
+    }
+
+    .btn-logout:hover {
+      border-color: #c8f135;
+      color: #1a1a1a;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    }
+
+    /* Search Section */
+    .search-section {
+      background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+      padding: 2.5rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .search-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(200, 241, 53, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .search-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 50%, #c8f135 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .search-subtitle {
+      color: #64748b;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid #e5e5e5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #c8f135;
+      box-shadow: 0 0 0 4px rgba(200, 241, 53, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-search {
+      background: linear-gradient(135deg, #c8f135 0%, #d9f55f 100%);
+      color: #1a1a1a;
+      padding: 1.25rem 3rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 16px rgba(200, 241, 53, 0.3);
+    }
+
+    .btn-search:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 241, 53, 0.4);
+    }
+
+    .btn-search:active {
+      transform: translateY(0);
+    }
+
+    /* Main Layout */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Filters Sidebar */
+    .filters-sidebar {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 20px;
+      padding: 2rem;
+      position: sticky;
+      top: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .filters-sidebar:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-header {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .filter-clear {
+      color: #c8f135;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-clear:hover {
+      text-decoration: underline;
+    }
+
+    .filter-group {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      color: #2a2a2a;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      cursor: pointer;
+    }
+
+    .filter-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .filter-option label {
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #2a2a2a;
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* Jobs Section */
+    .jobs-section {
+      min-height: 400px;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 1rem;
+      z-index: 10;
+      background: #f5f5f5;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.2s;
+    }
+
+    /* Skeleton loaders for job cards */
+    .skeleton-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .skeleton-line {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: skeleton-shimmer 1.5s infinite;
+      margin-bottom: 0.6rem;
+    }
+
+    @keyframes skeleton-shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .results-count {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .results-count strong {
+      color: #1a1a1a;
+      font-weight: 600;
+    }
+
+    .sort-dropdown {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Job Cards */
+    .jobs-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .job-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #c8f135 0%, #d9f55f 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .job-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(200, 241, 53, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .job-card:hover {
+      border-color: #c8f135;
+      box-shadow: 0 10px 40px rgba(200, 241, 53, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .job-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .job-card:hover::after {
+      opacity: 1;
+      right: -40px;
+    }
+
+    .job-header {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .company-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      flex-shrink: 0;
+      border: 1px solid #e5e5e5;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .job-card:hover .company-logo {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 4px 16px rgba(200, 241, 53, 0.2);
+    }
+
+    .job-main {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #1a1a1a;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      transition: color 0.3s ease;
+    }
+
+    .job-title:hover {
+      color: #c8f135;
+    }
+
+    .btn-save {
+      background: transparent;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: all 0.2s;
+    }
+
+    .btn-save:hover {
+      border-color: #c8f135;
+      background: #fffef5;
+    }
+
+    .btn-save.saved {
+      background: #c8f135;
+      border-color: #c8f135;
+    }
+
+    .company-name {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+    }
+
+    .company-name:hover {
+      color: #1a1a1a;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .job-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .job-meta-item.salary {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+
+    .job-description {
+      color: #666;
+      line-height: 1.6;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .job-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid #f5f5f5;
+    }
+
+    .job-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .job-tag {
+      background: #f5f5f5;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #666;
+    }
+
+    .job-posted {
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .btn-apply {
+      background: #c8f135;
+      color: #1a1a1a;
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-apply:hover {
+      background: #d4f548;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #999;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Active filter chips */
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .active-filters:empty {
+      display: none;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f0fde0;
+      color: #3a7a00;
+      border: 1px solid #c8f135;
+      border-radius: 999px;
+      padding: 0.3rem 0.65rem 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .filter-chip-remove {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.1);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: inherit;
+      line-height: 1;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .filter-chip-remove:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .clear-all-filters {
+      font-size: 0.78rem;
+      color: #888;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: inherit;
+      text-decoration: underline;
+    }
+
+    .clear-all-filters:hover {
+      color: #1a1a1a;
+    }
+
+    @media (max-width: 968px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .filters-sidebar {
+        position: static;
+      }
+
+      .search-bar {
+        flex-direction: column;
+      }
+
+      .btn-search {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.75rem 1rem;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      .nav-user {
+        gap: 0.5rem;
+        margin-left: 0.5rem;
+      }
+
+      .btn-logout {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .container {
+        padding: 1rem 1rem 5.5rem;
+      }
+
+      .search-section {
+        padding: 1.25rem;
+        border-radius: 14px;
+        margin-bottom: 1.25rem;
+      }
+
+      .search-title {
+        font-size: 1.4rem;
+      }
+
+      .search-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .search-input {
+        padding: 0.9rem 1rem;
+        font-size: 0.95rem;
+      }
+
+      .btn-search {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .filters-sidebar {
+        padding: 1.25rem;
+        border-radius: 14px;
+      }
+
+      .filter-header {
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.6rem 0.875rem;
+      }
+
+      .sort-dropdown {
+        width: 100%;
+      }
+
+      .job-card {
+        padding: 1.25rem;
+        border-radius: 14px;
+      }
+
+      .company-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        font-size: 1.6rem;
+      }
+
+      .job-title {
+        font-size: 1.05rem;
+      }
+
+      .job-meta {
+        gap: 0.6rem;
+        font-size: 0.8rem;
+      }
+
+      .job-description {
+        font-size: 0.85rem;
+      }
+
+      .job-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .job-footer .btn-apply {
+        width: 100%;
+        text-align: center;
+      }
+
+      .active-filters {
+        gap: 0.4rem;
+      }
+
+      .filter-chip {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.75rem 0.75rem 5.5rem;
+      }
+
+      .search-section {
+        padding: 1rem;
+      }
+
+      .search-title {
+        font-size: 1.2rem;
+      }
+
+      .search-input {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.9rem;
+        border-radius: 10px;
+      }
+
+      .btn-search {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+        border-radius: 10px;
+      }
+
+      .job-card {
+        padding: 1rem;
+        border-radius: 12px;
+      }
+
+      .company-logo {
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+        border-radius: 10px;
+      }
+
+      .job-title {
+        font-size: 0.95rem;
+      }
+
+      .job-top {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .btn-save {
+        align-self: flex-start;
+      }
+
+      .job-meta {
+        font-size: 0.75rem;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (hover: none) {
+      .job-card:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: #e5e5e5;
+      }
+
+      .job-card:hover::before {
+        transform: scaleX(0);
+      }
+
+      .job-card:hover::after {
+        opacity: 0;
+      }
+
+      .btn-search:hover,
+      .btn-apply:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .filters-sidebar:hover {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      }
+
+      .search-input:focus {
+        transform: none;
+      }
+    }
+
+    /* Notification Modal */
+    .notif-modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-modal-backdrop.show {
+      display: flex;
+    }
+
+    .notif-modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .notif-modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .notif-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .notif-modal-close:hover {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    .notif-modal-body {
+      padding: 1.5rem;
+    }
+
+    .notif-modal-icon {
+      width: 48px;
+      height: 48px;
+      background: #f5fce8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: #3a7a00;
+    }
+
+    .notif-modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .notif-modal-message {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .notif-modal-time {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .notif-modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notif-modal-btn-secondary {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f5f5f5;
+      color: #555;
+      font-family: inherit;
+    }
+
+    .notif-modal-btn-secondary:hover {
+      background: #e5e5e5;
+    }
+
+    .notif-modal-btn-primary {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #c8f135;
+      color: #1a1a1a;
+      font-family: inherit;
+    }
+
+    .notif-modal-btn-primary:hover {
+      background: #b8e125;
+    }
+
+    .notif-modal-btn-delete {
+      padding: 0.65rem 1.25rem;
+      border: 1.5px solid #fca5a5;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fff0f0;
+      color: #b91c1c;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: inherit;
+    }
+
+    .notif-modal-btn-delete:hover {
+      background: #b91c1c;
+      color: #fff;
+      border-color: #b91c1c;
+    }
+
+    /* Page Loading Overlay */
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #f0f0f0;
+      border-top-color: #c8f135;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-text {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page Loading Overlay -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading internships...</div>
+  </div>
+
+  <nav>
+    <a href="companies.html" class="logo">Cebu<span>Internships</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="companies.html" class="active">Jobs</a>
+      <a href="profile.html">Profile</a>
+      <div class="nav-user">
+        <div class="notif-wrap" id="notif-wrap">
+          <button class="notif-btn" id="notif-btn" title="Notifications"><svg width="20" height="20" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" />
+            </svg>
+            <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-dropdown-header">
+              <span>Notifications</span>
+              <button class="notif-mark-all" id="notif-mark-all">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <p class="notif-empty-sm">No notifications yet</p>
+            </div>
+          </div>
+        </div>
+        <div class="user-avatar" id="user-avatar">U</div>
+        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Search Section -->
+    <div class="search-section">
+      <h1 class="search-title">Find Your Dream Internship</h1>
+      <p class="search-subtitle">Opportunities from top companies in Cebu Province</p>
+
+      <div class="search-bar">
+        <input type="text" class="search-input" id="search-input"
+          placeholder="Search by job title, company, or keywords (e.g., 'software developer', 'marketing')" />
+        <button class="btn-search" onclick="performSearch()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>Search Jobs</button>
+      </div>
+    </div>
+
+    <!-- Main Layout: Filters + Jobs -->
+    <div class="main-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filter-header">
+          <span>Filters</span>
+          <span class="filter-clear" onclick="clearFilters()">Clear all</span>
+        </div>
+
+        <!-- Active Filters Display -->
+        <div class="active-filters" id="active-filters" style="display: none;">
+          <!-- Active filter chips will appear here -->
+        </div>
+
+        <!-- Industry Filter -->
+        <div class="filter-group">
+          <label class="filter-section-title">
+            <span class="industry-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+                style="vertical-align: middle; margin-right: 4px;">
+                <path
+                  d="M6 6h2v12H6V6zm3 0h2v12H9V6zm3 0h2v12h-2V6zm3 0h2v12h-2V6zm1-4H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" />
+              </svg></span>
+            Industry
+          </label>
+          <select class="filter-select" id="filter-industry" onchange="applyFilters()">
+            <option value="">All Industries</option>
+            <option value="Technology">Technology</option>
+            <option value="Mining">Mining</option>
+            <option value="Retail">Retail & Commerce</option>
+            <option value="Government">Government</option>
+            <option value="Energy">Energy & Power</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Education">Education</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Finance">Finance & Banking</option>
+            <option value="Hospitality">Hospitality & Tourism</option>
+          </select>
+        </div>
+
+        <!-- Course/Field Filter -->
+        <div class="filter-group">
+          <label class="filter-label">Course/Field</label>
+          <select class="filter-select" id="filter-course" onchange="applyFilters()">
+            <option value="">All Courses</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Business">Business Administration</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Hospitality">Hospitality Management</option>
+            <option value="Education">Education</option>
+          </select>
+        </div>
+
+        <!-- Work Setup Filter -->
+        <div class="filter-group">
+          <label class="filter-label">Work Setup</label>
+          <div class="filter-option">
+            <input type="checkbox" id="loc-onsite" value="Onsite" onchange="applyFilters()">
+            <label for="loc-onsite">Onsite</label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="loc-remote" value="Remote" onchange="applyFilters()">
+            <label for="loc-remote">Remote</label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="loc-hybrid" value="Hybrid" onchange="applyFilters()">
+            <label for="loc-hybrid">Hybrid</label>
+          </div>
+        </div>
+
+        <!-- Posted Date Filter -->
+        <div class="filter-group">
+          <label class="filter-label">Posted Date</label>
+          <select class="filter-select" id="filter-posted" onchange="applyFilters()">
+            <option value="">Any time</option>
+            <option value="24h">Last 24 hours</option>
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+          </select>
+        </div>
+
+        <!-- Show AI Matches -->
+        <div class="filter-group">
+          <div class="filter-option">
+            <input type="checkbox" id="show-matches" onchange="applyFilters()">
+            <label for="show-matches">Show best matches first</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Jobs Section -->
+      <section class="jobs-section">
+        <div class="results-header">
+          <div class="results-count">
+            Showing <strong id="job-count">0</strong> internships
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-4);">
+            <!-- View Toggle -->
+            <div class="view-toggle">
+              <button class="view-toggle-btn active" id="view-grid-btn" onclick="setView('grid')" title="Grid View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 4h7v7H4V4zm0 9h7v7H4v-7zm9-9h7v7h-7V4zm0 9h7v7h-7v-7z" />
+                </svg>
+              </button>
+              <button class="view-toggle-btn" id="view-list-btn" onclick="setView('list')" title="List View">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active filter chips -->
+        <div class="active-filters" id="active-filters-top"></div>
+
+        <div class="jobs-grid-view" id="jobs-list">
+          <!-- Skeleton loaders -->
+          <div class="skeleton-card">
+            <div style="display:flex;gap:1rem;margin-bottom:1rem;">
+              <div class="skeleton-line" style="width:56px;height:56px;border-radius:12px;flex-shrink:0;margin:0;">
+              </div>
+              <div style="flex:1;">
+                <div class="skeleton-line" style="width:65%;height:18px;"></div>
+                <div class="skeleton-line" style="width:45%;height:13px;"></div>
+              </div>
+            </div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line" style="width:80%;"></div>
+          </div>
+          <div class="skeleton-card">
+            <div style="display:flex;gap:1rem;margin-bottom:1rem;">
+              <div class="skeleton-line" style="width:56px;height:56px;border-radius:12px;flex-shrink:0;margin:0;">
+              </div>
+              <div style="flex:1;">
+                <div class="skeleton-line" style="width:70%;height:18px;"></div>
+                <div class="skeleton-line" style="width:40%;height:13px;"></div>
+              </div>
+            </div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line" style="width:75%;"></div>
+          </div>
+          <div class="skeleton-card">
+            <div style="display:flex;gap:1rem;margin-bottom:1rem;">
+              <div class="skeleton-line" style="width:56px;height:56px;border-radius:12px;flex-shrink:0;margin:0;">
+              </div>
+              <div style="flex:1;">
+                <div class="skeleton-line" style="width:55%;height:18px;"></div>
+                <div class="skeleton-line" style="width:35%;height:13px;"></div>
+              </div>
+            </div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line" style="width:85%;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase-init.js';
+    import { getCurrentUser, requireAuth, getUserProfile } from './supabase-auth.js';
+
+    // State
+    let currentUser = null;
+    let allJobs = [];
+    let filteredJobs = [];
+    let savedJobIds = [];
+    let usingDatabaseJobs = false;
+
+    // Initialize
+    async function init() {
+      try {
+        currentUser = await getCurrentUser();
+        if (currentUser) {
+          try {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            const cp = await getUserProfile(currentUser.id);
+            if (cp && cp.role === 'employer') {
+              window.location.href = 'employer-dashboard.html';
+              return;
+            }
+            await loadSavedJobs();
+          } catch (profileError) {
+            console.log('[NOTE] Profile check skipped:', profileError.message);
+          }
+        }
+        await loadJobs();
+      } catch (error) {
+        console.error('Init error:', error);
+        await loadJobs();
+      }
+    }
+
+    init();
+
+    async function loadSavedJobs() {
+      try {
+        const { data } = await supabase
+          .from('saved_jobs')
+          .select('job_id')
+          .eq('user_id', currentUser.id);
+
+        savedJobIds = data ? data.map(s => s.job_id) : [];
+
+        if (savedJobIds.length === 0) {
+          const localSaved = JSON.parse(localStorage.getItem('savedJobs') || '[]');
+          if (localSaved.length > 0) {
+            savedJobIds = localSaved;
+          }
+        }
+      } catch (error) {
+        console.error('Error loading saved jobs from database:', error);
+        savedJobIds = JSON.parse(localStorage.getItem('savedJobs') || '[]');
+      }
+    }
+
+    const sampleJobs = [
+      {
+        id: 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d',
+        title: 'Software Development Intern',
+        company_name: 'Atlas Mining Corporation',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M3.5 21l7-7-3.5-3.5-7 7H0v3.5h3.5zm9.5-9l7-7L24 8.5l-7 7-3.5-3.5z"/></svg>',
+        location: 'Toledo City',
+        type: 'Internship',
+        industry: 'Mining',
+        course: 'Computer Science',
+        salary_range: '₱8,000/month',
+        salary_num: 8000,
+        description: 'Join our IT team and help develop internal systems. Learn full-stack development, database design, and agile methodologies. Perfect for Computer Science students.',
+        requirements: ['Computer Science', 'IT'],
+        work_setup: 'Onsite',
+        created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: 'b2c3d4e5-f6a7-4b5c-9d0e-1f2a3b4c5d6e',
+        title: 'Customer Service Representative Intern',
+        company_name: 'TTEC',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>',
+        location: 'Toledo City',
+        type: 'Internship',
+        industry: 'Technology',
+        course: 'Business',
+        salary_range: '₱10,000/month',
+        salary_num: 10000,
+        description: 'Gain valuable customer service experience in a BPO environment. Training provided. Great opportunity to develop communication skills and work in a professional setting.',
+        requirements: ['Business', 'Communication'],
+        work_setup: 'Hybrid',
+        created_at: new Date(Date.now() - 24 * 60 * 60 * 1000)
+      },
+      {
+        id: 'c3d4e5f6-a7b8-4c5d-0e1f-2a3b4c5d6e7f',
+        title: 'Banking Operations Intern',
+        company_name: 'BDO Unibank',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>',
+        location: 'Toledo City',
+        type: 'OJT',
+        industry: 'Finance',
+        course: 'Accounting',
+        salary_range: '₱7,500/month',
+        salary_num: 7500,
+        description: 'Learn about banking operations, customer service, and financial products. Assist with account management and daily branch operations. Business and Finance majors preferred.',
+        requirements: ['Business', 'Accounting'],
+        work_setup: 'Onsite',
+        created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: 'd4e5f6a7-b8c9-4d5e-1f2a-3b4c5d6e7f8a',
+        title: 'Marketing Assistant Intern',
+        company_name: 'Toledo Power Company',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#f39c12"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>',
+        location: 'Toledo City',
+        type: 'Internship',
+        industry: 'Energy',
+        course: 'Marketing',
+        salary_range: '₱6,000/month',
+        salary_num: 6000,
+        description: 'Support our marketing team in campaigns, social media management, and market research. Learn digital marketing strategies and content creation.',
+        requirements: ['Marketing', 'Business'],
+        work_setup: 'Hybrid',
+        created_at: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+      },
+      {
+        id: 'e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b',
+        title: 'Web Development Intern',
+        company_name: 'San Carlos Ecopark',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#27ae60"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
+        location: 'Toledo City',
+        type: 'Internship',
+        industry: 'Technology',
+        course: 'Information Technology',
+        salary_range: '₱12,000/month',
+        salary_num: 12000,
+        description: 'Work on real web projects using modern frameworks. Build responsive websites and web applications. Training on React, Node.js, and database management.',
+        requirements: ['Computer Science', 'IT', 'Information Technology'],
+        work_setup: 'Remote',
+        created_at: new Date(Date.now() - 12 * 60 * 60 * 1000)
+      },
+      {
+        id: 'f6a7b8c9-d0e1-4f5a-3b4c-5d6e7f8a9b0c',
+        title: 'HR Assistant Intern',
+        company_name: 'Atlas Mining Corporation',
+        logo: '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M3.5 21l7-7-3.5-3.5-7 7H0v3.5h3.5zm9.5-9l7-7L24 8.5l-7 7-3.5-3.5z"/></svg>',
+        location: 'Toledo City',
+        type: 'OJT',
+        industry: 'Mining',
+        course: 'Business',
+        salary_range: 'Unpaid (Certificate)',
+        salary_num: 0,
+        description: 'Assist with recruitment, employee records, and HR documentation. Perfect for HR Management students completing OJT requirements.',
+        requirements: ['Business', 'HR Management'],
+        work_setup: 'Onsite',
+        created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
+      }
+    ];
+
+    async function loadJobs() {
+      try {
+        const { data: dbJobs, error } = await supabase
+          .from('jobs')
+          .select(`
+          id, title, company_name, location, type, industry, course, work_setup,
+          salary_range, duration, description, requirements, responsibilities,
+          benefits, slots, deadline, created_at,
+          companies ( name, logo )
+        `)
+          .eq('status', 'active')
+          .order('created_at', { ascending: false });
+
+        if (!error && dbJobs && dbJobs.length > 0) {
+          usingDatabaseJobs = true;
+          allJobs = dbJobs.map(job => ({
+            ...job,
+            company_name: job.companies?.name || job.company_name,
+            logo: job.companies?.logo || '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>',
+            salary_num: extractSalaryNum(job.salary_range),
+            work_setup: job.work_setup || 'Onsite',
+            industry: job.industry || null,
+            course: job.course || null
+          }));
+        } else {
+          usingDatabaseJobs = false;
+          allJobs = sampleJobs;
+        }
+
+        filteredJobs = [...allJobs];
+        renderJobs();
+      } catch (error) {
+        console.error('Load jobs error:', error);
+        allJobs = sampleJobs;
+        filteredJobs = [...allJobs];
+        renderJobs();
+      }
+    }
+
+    function extractSalaryNum(salaryStr) {
+      if (!salaryStr) return 0;
+      const match = salaryStr.match(/\d+,?\d*/);
+      return match ? parseInt(match[0].replace(',', '')) : 0;
+    }
+
+    function getTimeAgo(date) {
+      const now = new Date();
+      const posted = new Date(date);
+      const diffMs = now - posted;
+      const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const diffDays = Math.floor(diffHours / 24);
+
+      if (diffHours < 24) {
+        return diffHours < 1 ? 'Posted just now' : `Posted ${diffHours}h ago`;
+      } else if (diffDays < 30) {
+        return `Posted ${diffDays}d ago`;
+      } else {
+        return `Posted ${Math.floor(diffDays / 30)}mo ago`;
+      }
+    }
+
+    async function renderJobs() {
+      const container = document.getElementById('jobs-list');
+      const countEl = document.getElementById('job-count');
+      const showMatches = document.getElementById('show-matches')?.checked;
+
+      countEl.textContent = filteredJobs.length;
+
+      if (filteredJobs.length === 0) {
+        container.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1;">
+          <div class="empty-icon">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="8" stroke="#d4d4d4" stroke-width="1.5"/>
+              <path d="m21 21-4.35-4.35" stroke="#d4d4d4" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 11h6M11 8v6" stroke="#c8f135" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:#1a1a1a;margin-bottom:0.4rem;">No internships match your filters</h3>
+          <p style="color:#888;font-size:0.9rem;margin-bottom:1.25rem;">Try widening your search or removing some filters</p>
+          <button onclick="clearAllFilters()" style="background:#c8f135;color:#1a1a1a;border:none;padding:0.6rem 1.5rem;border-radius:8px;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:inherit;">Clear All Filters</button>
+        </div>
+      `;
+        return;
+      }
+
+      if (showMatches) {
+        for (let job of filteredJobs) {
+          if (!job.matchScore) {
+            job.matchScore = await calculateMatchScore(job);
+          }
+        }
+        filteredJobs.sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0));
+      }
+
+      container.innerHTML = filteredJobs.map(job => {
+        const isSaved = savedJobIds.includes(job.id);
+        const matchScore = job.matchScore || 0;
+        const showMatchBadge = showMatches && matchScore > 0;
+        const matchBadgeClass = getMatchBadgeClass(matchScore);
+
+        return `
+        <div class="job-card card-hover" onclick="viewJobDetails('${job.id}')">
+          ${showMatchBadge ? `
+            <div class="match-badge ${matchBadgeClass}">
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+              <span>${matchScore}% Match</span>
+            </div>
+          ` : ''}
+          <div class="job-card-enhanced">
+            <div class="job-card-header">
+              <div class="job-card-logo">
+                ${job.logo || '<svg width="48" height="48" viewBox="0 0 24 24" fill="#666"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>'}
+              </div>
+              <div class="job-card-info">
+                <h2 class="job-card-title">${job.title}</h2>
+                <div class="job-card-company" onclick="event.stopPropagation(); window.location.href='company.html?name=${encodeURIComponent(job.company_name)}'" style="cursor: pointer;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg> ${job.company_name}
+                </div>
+                <div class="job-card-tags">
+                  <span class="job-card-tag job-card-tag-primary">${job.type}</span>
+                  <span class="job-card-tag">${job.work_setup || 'Onsite'}</span>
+                  ${job.salary_range !== 'Unpaid' ? `<span class="job-card-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg> ${job.salary_range}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <p class="job-card-description">${job.description}</p>
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <span class="job-card-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> ${job.location}</span>
+                <span class="job-card-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg> ${getTimeAgo(job.created_at)}</span>
+                ${job.requirements && Array.isArray(job.requirements) ?
+            `<span class="job-card-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg> ${job.requirements[0]}</span>` :
+            '<span class="job-card-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg> All majors</span>'
+          }
+              </div>
+              <div class="job-card-actions">
+                <button
+                  class="job-card-action-btn ${isSaved ? 'saved' : ''}"
+                  onclick="event.stopPropagation(); toggleSaveJob('${job.id}')"
+                  title="${isSaved ? 'Unsave' : 'Save'} job"
+                >
+                  ${isSaved ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#e74c3c"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>'}
+                </button>
+                <button
+                  class="btn btn-primary"
+                  onclick="event.stopPropagation(); viewJobDetails('${job.id}')"
+                  style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);"
+                >
+                  View Details →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    window.performSearch = function () {
+      applyFilters();
+    };
+
+    window.applyFilters = function () {
+      const searchTerm = document.getElementById('search-input').value.toLowerCase();
+      const industryFilter = document.getElementById('filter-industry').value;
+      const courseFilter = document.getElementById('filter-course').value;
+      const locOnsite = document.getElementById('loc-onsite').checked;
+      const locRemote = document.getElementById('loc-remote').checked;
+      const locHybrid = document.getElementById('loc-hybrid').checked;
+      const postedFilter = document.getElementById('filter-posted').value;
+
+      filteredJobs = allJobs.filter(job => {
+        if (searchTerm) {
+          const matchTitle = job.title.toLowerCase().includes(searchTerm);
+          const matchCompany = job.company_name.toLowerCase().includes(searchTerm);
+          const matchDesc = job.description.toLowerCase().includes(searchTerm);
+          if (!matchTitle && !matchCompany && !matchDesc) return false;
+        }
+
+        if (industryFilter) {
+          if (!job.industry || job.industry !== industryFilter) return false;
+        }
+
+        if (courseFilter) {
+          if (!job.course || job.course !== courseFilter) return false;
+        }
+
+        if (locOnsite || locRemote || locHybrid) {
+          const setups = [];
+          if (locOnsite) setups.push('Onsite');
+          if (locRemote) setups.push('Remote');
+          if (locHybrid) setups.push('Hybrid');
+          if (!setups.includes(job.work_setup)) return false;
+        }
+
+        if (postedFilter) {
+          const now = new Date();
+          const posted = new Date(job.created_at);
+          const diffHours = (now - posted) / (1000 * 60 * 60);
+          if (postedFilter === '24h' && diffHours > 24) return false;
+          if (postedFilter === '7d' && diffHours > 7 * 24) return false;
+          if (postedFilter === '30d' && diffHours > 30 * 24) return false;
+        }
+
+        return true;
+      });
+
+      renderFilterChips();
+      renderJobs();
+    };
+
+    function renderFilterChips() {
+      const container = document.getElementById('active-filters-top');
+      if (!container) return;
+      const chips = [];
+
+      const searchTerm = document.getElementById('search-input').value.trim();
+      if (searchTerm) chips.push({ label: `"${searchTerm}"`, action: () => { document.getElementById('search-input').value = ''; applyFilters(); } });
+
+      if (document.getElementById('loc-onsite').checked) chips.push({ label: 'Onsite', action: () => { document.getElementById('loc-onsite').checked = false; applyFilters(); } });
+      if (document.getElementById('loc-remote').checked) chips.push({ label: 'Remote', action: () => { document.getElementById('loc-remote').checked = false; applyFilters(); } });
+      if (document.getElementById('loc-hybrid').checked) chips.push({ label: 'Hybrid', action: () => { document.getElementById('loc-hybrid').checked = false; applyFilters(); } });
+
+      const industry = document.getElementById('filter-industry').value;
+      if (industry) chips.push({ label: industry, action: () => { document.getElementById('filter-industry').value = ''; applyFilters(); } });
+
+      const course = document.getElementById('filter-course').value;
+      if (course) chips.push({ label: course, action: () => { document.getElementById('filter-course').value = ''; applyFilters(); } });
+
+      const posted = document.getElementById('filter-posted').value;
+      const postedLabels = { '24h': 'Last 24h', '7d': 'Last 7 days', '30d': 'Last 30 days' };
+      if (posted) chips.push({ label: postedLabels[posted] || posted, action: () => { document.getElementById('filter-posted').value = ''; applyFilters(); } });
+
+      if (chips.length === 0) { container.innerHTML = ''; return; }
+
+      container.innerHTML = chips.map((chip, i) => `
+      <span class="filter-chip" data-chip="${i}">
+        ${chip.label}
+        <button class="filter-chip-remove" data-chip="${i}" title="Remove filter">✕</button>
+      </span>
+    `).join('') + (chips.length > 1 ? `<button class="clear-all-filters" onclick="clearAllFilters()">Clear all</button>` : '');
+
+      container.querySelectorAll('.filter-chip-remove').forEach(btn => {
+        btn.addEventListener('click', () => chips[+btn.dataset.chip].action());
+      });
+    }
+
+    window.clearAllFilters = function () {
+      document.getElementById('search-input').value = '';
+      document.getElementById('loc-onsite').checked = false;
+      document.getElementById('loc-remote').checked = false;
+      document.getElementById('loc-hybrid').checked = false;
+      document.getElementById('filter-industry').value = '';
+      document.getElementById('filter-course').value = '';
+      document.getElementById('filter-posted').value = '';
+      document.getElementById('show-matches').checked = false;
+      applyFilters();
+    };
+
+    window.clearFilters = function () {
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.getElementById('filter-course').value = '';
+      document.getElementById('filter-industry').value = '';
+      document.getElementById('filter-posted').value = '';
+      filteredJobs = [...allJobs];
+      renderJobs();
+    };
+
+    let currentView = 'grid';
+    window.setView = function (view) {
+      currentView = view;
+      const container = document.getElementById('jobs-list');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+
+      if (view === 'grid') {
+        container.className = 'jobs-grid-view';
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+      } else {
+        container.className = 'jobs-list-view';
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+      }
+
+      renderJobs();
+    };
+
+    async function calculateMatchScore(job) {
+      if (!currentUser) return Math.floor(Math.random() * 40) + 60;
+
+      try {
+        const profile = await getUserProfile(currentUser.id);
+        if (!profile) return Math.floor(Math.random() * 40) + 60;
+
+        let score = 0;
+
+        if (profile.course && job.requirements) {
+          const requirements = Array.isArray(job.requirements) ? job.requirements : [];
+          const courseMatch = requirements.some(req =>
+            req.toLowerCase().includes(profile.course.toLowerCase())
+          );
+          if (courseMatch) score += 30;
+        }
+
+        if (profile.skills && job.description) {
+          const skills = Array.isArray(profile.skills) ? profile.skills : [];
+          const desc = job.description.toLowerCase();
+          let skillMatches = 0;
+          skills.forEach(skill => { if (desc.includes(skill.toLowerCase())) skillMatches++; });
+          score += Math.min((skillMatches / Math.max(skills.length, 1)) * 40, 40);
+        }
+
+        if (job.work_setup) score += 15;
+        score += 15;
+
+        return Math.min(Math.round(score), 100);
+      } catch (error) {
+        return Math.floor(Math.random() * 40) + 60;
+      }
+    }
+
+    function getMatchBadgeClass(score) {
+      if (score >= 85) return 'match-badge-high';
+      if (score >= 70) return 'match-badge-medium';
+      return 'match-badge-low';
+    }
+
+    window.toggleSaveJob = async function (jobId) {
+      try {
+        if (!currentUser) {
+          if (confirm('You need to sign in to save jobs. Go to login page?')) {
+            window.location.href = 'login.html';
+          }
+          return;
+        }
+
+        if (!usingDatabaseJobs) {
+          const savedJobs = JSON.parse(localStorage.getItem('savedJobs') || '[]');
+          const index = savedJobs.indexOf(jobId);
+          if (index > -1) { savedJobs.splice(index, 1); } else { savedJobs.push(jobId); }
+          localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
+          savedJobIds = savedJobs;
+          renderJobs();
+          return;
+        }
+
+        const isSaved = savedJobIds.includes(jobId);
+
+        if (isSaved) {
+          const { error } = await supabase.from('saved_jobs').delete().eq('user_id', currentUser.id).eq('job_id', jobId);
+          if (error) throw error;
+          savedJobIds = savedJobIds.filter(id => id !== jobId);
+        } else {
+          const { error } = await supabase.from('saved_jobs').insert({ user_id: currentUser.id, job_id: jobId });
+          if (error) throw error;
+          savedJobIds.push(jobId);
+        }
+
+        renderJobs();
+      } catch (error) {
+        console.error('Error toggling save:', error);
+        alert('Failed to save job. Please try again.');
+      }
+    };
+
+    window.viewJobDetails = function (jobId) {
+      window.location.href = `job-details.html?id=${jobId}`;
+    };
+
+    window.applyToJob = async function (jobId) {
+      if (!currentUser) {
+        if (confirm('You need to sign in to apply. Go to login page?')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+
+      const btn = event.currentTarget || event.target;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Applying...';
+
+      try {
+        const { error } = await supabase.from('applications').insert([{
+          job_id: jobId,
+          user_id: currentUser.id,
+          status: 'pending',
+          applied_at: new Date().toISOString()
+        }]);
+
+        if (error) {
+          if (error.code === '23505') {
+            btn.textContent = '✓ Applied';
+            btn.style.background = '#f0fde0';
+            btn.style.color = '#3a7a00';
+          } else { throw error; }
+          return;
+        }
+
+        btn.textContent = '✓ Applied';
+        btn.style.background = '#f0fde0';
+        btn.style.color = '#3a7a00';
+      } catch (error) {
+        console.error('Application error:', error);
+        alert('Failed to apply: ' + (error.message || 'Please try again.'));
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    };
+
+    document.getElementById('search-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') performSearch();
+    });
+
+    async function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        if (typeof supabase !== 'undefined') await supabase.auth.signOut();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      }
+    }
+
+    async function initUserAvatar() {
+      if (typeof supabase !== 'undefined') {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          const { data: profile } = await supabase
+            .from('users')
+            .select('full_name, photo_url')
+            .eq('id', user.id)
+            .single();
+
+          const userAvatarEl = document.getElementById('user-avatar');
+          if (profile && profile.photo_url) {
+            userAvatarEl.style.backgroundImage = `url(${profile.photo_url})`;
+            userAvatarEl.textContent = '';
+          } else {
+            const firstNameInitial = profile && profile.full_name
+              ? profile.full_name.trim().charAt(0).toUpperCase()
+              : user.email?.charAt(0).toUpperCase() || 'U';
+            userAvatarEl.style.backgroundImage = '';
+            userAvatarEl.textContent = firstNameInitial;
+          }
+        }
+      }
+    }
+
+    async function loadStudentNotifications(userId) {
+      const { data } = await supabase
+        .from('notifications')
+        .select('*')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      const list = document.getElementById('notif-list');
+      const badge = document.getElementById('notif-badge');
+      if (!list || !badge) return;
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<p class="notif-empty-sm">No notifications yet</p>';
+        badge.style.display = 'none';
+        return;
+      }
+
+      const unread = data.filter(n => !n.is_read).length;
+      if (unread > 0) {
+        badge.textContent = unread > 9 ? '9+' : unread;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      const getSvgIcon = (type) => {
+        const svgs = {
+          status_update: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+          new_application: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+          general: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+        };
+        return svgs[type] || svgs.general;
+      };
+
+      list.innerHTML = data.map(n => {
+        const time = notifTimeAgo(n.created_at);
+        return `<div class="notif-item${n.is_read ? '' : ' unread'}" data-id="${n.id}" data-type="${n.type || 'general'}" data-title="${n.title || ''}" data-message="${n.message || ''}" data-time="${n.created_at || ''}" data-link="${n.link || ''}" style="cursor: pointer;">
+        <div class="notif-icon-sm">${getSvgIcon(n.type)}</div>
+        <div class="notif-content">
+          <div class="notif-title-sm">${n.title}</div>
+          <div class="notif-msg-sm">${n.message || ''}</div>
+          <div class="notif-time-sm">${time}</div>
+        </div>
+        ${n.is_read ? '' : '<div class="notif-dot-sm"></div>'}
+      </div>`;
+      }).join('');
+
+      list.querySelectorAll('.notif-item').forEach(item => {
+        item.addEventListener('click', async () => {
+          const notifId = item.dataset.id;
+          const type = item.dataset.type;
+          const title = item.dataset.title;
+          const message = item.dataset.message;
+          const time = item.dataset.time;
+          const link = item.dataset.link;
+
+          // Mark as read
+          await supabase.from('notifications').update({ is_read: true }).eq('id', notifId);
+
+          // Store current notification ID for delete handler
+          window._currentNotifId = notifId;
+
+          // Show modal with notification details
+          showNotificationModal(type, title, message, time, link);
+
+          // Refresh notifications to update UI
+          await loadStudentNotifications(userId);
+
+          // Close notification dropdown
+          document.getElementById('notif-wrap')?.classList.remove('open');
+        });
+      });
+
+      window._loadStudentNotifs = async () => await loadStudentNotifications(userId);
+    }
+
+    function notifTimeAgo(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return mins + 'm ago';
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return hrs + 'h ago';
+      return Math.floor(hrs / 24) + 'd ago';
+    }
+
+    function showNotificationModal(type, title, message, time, link) {
+      const getSvgIconLarge = (type) => {
+        const svgs = {
+          status_update: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+          new_application: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+          general: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>'
+        };
+        return svgs[type] || svgs.general;
+      };
+
+      const iconEl = document.getElementById('notif-modal-icon');
+      const titleEl = document.getElementById('notif-modal-title');
+      const messageEl = document.getElementById('notif-modal-message');
+      const timeEl = document.getElementById('notif-modal-time');
+
+      if (iconEl) iconEl.innerHTML = getSvgIconLarge(type);
+      if (titleEl) titleEl.textContent = title;
+      if (messageEl) messageEl.textContent = message;
+      if (timeEl) timeEl.textContent = notifTimeAgo(time);
+
+      const backdrop = document.getElementById('notif-modal-backdrop');
+      if (backdrop) backdrop.classList.add('show');
+    }
+
+    async function initPage() {
+      await initUserAvatar();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        await loadStudentNotifications(user.id);
+      }
+      setTimeout(() => {
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('hidden');
+      }, 100);
+    }
+
+    initPage();
+
+    document.getElementById('notif-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('notif-wrap').classList.toggle('open');
+    });
+    document.getElementById('notif-dropdown').addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    document.addEventListener('click', function () {
+      document.getElementById('notif-wrap').classList.remove('open');
+    });
+    document.getElementById('notif-mark-all').addEventListener('click', function () {
+      if (typeof supabase !== 'undefined') {
+        supabase.auth.getUser().then(({ data: { user } }) => {
+          if (!user) return;
+          supabase.from('notifications')
+            .update({ is_read: true })
+            .eq('user_id', user.id)
+            .eq('is_read', false)
+            .then(() => { if (window._loadStudentNotifs) window._loadStudentNotifs(); });
+        });
+      }
+    });
+  </script>
+
+  <!-- Notification Detail Modal -->
+  <div id="notif-modal-backdrop" class="notif-modal-backdrop">
+    <div class="notif-modal">
+      <div class="notif-modal-header">
+        <h2>Notification</h2>
+        <button id="notif-modal-close" class="notif-modal-close">&times;</button>
+      </div>
+      <div class="notif-modal-body">
+        <div id="notif-modal-icon" class="notif-modal-icon"></div>
+        <div id="notif-modal-title" class="notif-modal-title"></div>
+        <div id="notif-modal-message" class="notif-modal-message"></div>
+        <div id="notif-modal-time" class="notif-modal-time"></div>
+      </div>
+      <div class="notif-modal-footer">
+        <button id="notif-modal-delete" class="notif-modal-btn-delete">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+          </svg>
+          Delete
+        </button>
+        <button id="notif-modal-dismiss" class="notif-modal-btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function closeNotifModal() {
+      document.getElementById('notif-modal-backdrop')?.classList.remove('show');
+    }
+
+    document.getElementById('notif-modal-close')?.addEventListener('click', closeNotifModal);
+    document.getElementById('notif-modal-dismiss')?.addEventListener('click', closeNotifModal);
+    document.getElementById('notif-modal-backdrop')?.addEventListener('click', function (e) {
+      if (e.target === this) closeNotifModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.getElementById('notif-modal-backdrop')?.classList.contains('show')) {
+        closeNotifModal();
+      }
+    });
+
+    // Delete notification handler
+    document.getElementById('notif-modal-delete')?.addEventListener('click', async function () {
+      if (!window._currentNotifId) return;
+      if (!confirm('Delete this notification?')) return;
+
+      const { supabase } = await import('./supabase-init.js');
+      const { error } = await supabase
+        .from('notifications')
+        .delete()
+        .eq('id', window._currentNotifId);
+
+      if (error) {
+        alert('Error deleting notification: ' + error.message);
+        return;
+      }
+
+      closeNotifModal();
+      if (window._loadStudentNotifs) window._loadStudentNotifs();
+    });
+  </script>
+
+</body>
+
+</html>

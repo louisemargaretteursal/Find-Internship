@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In / Sign Up — CebuInternships</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://iipenznkkidkjurpzsyn.supabase.co" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Login page specific styles */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 450px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      text-decoration: none;
+      display: block;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      background: none;
+      font-weight: 600;
+      color: #999;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      color: #1a1a1a;
+      border-bottom-color: #c8f135;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .btn {
+      width: 100%;
+    }
+
+    .btn-primary:disabled {
+      background: #e5e5e5;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    /* Role Selection Step */
+    .role-step {
+      display: none;
+    }
+
+    .role-step.show {
+      display: block;
+    }
+
+    .role-step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      color: #1a1a1a;
+    }
+
+    .role-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .role-option {
+      border: 2px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s, background 0.15s;
+      user-select: none;
+    }
+
+    .role-option:hover {
+      border-color: #c8f135;
+      background: #fafff0;
+    }
+
+    .role-option.selected {
+      border-color: #c8f135;
+      background: #f5fce8;
+    }
+
+    .role-option-icon {
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .role-option-info {
+      flex: 1;
+    }
+
+    .role-option-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .role-option-desc {
+      font-size: 0.78rem;
+      color: #777;
+    }
+
+    .role-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      transition: all 0.15s;
+    }
+
+    .role-option.selected .role-check {
+      background: #c8f135;
+      border-color: #c8f135;
+      color: #1a1a1a;
+    }
+
+    .role-next-btn {
+      width: 100%;
+      padding: 0.875rem;
+      background: #e5e5e5;
+      color: #999;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: not-allowed;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .role-next-btn.ready {
+      background: #c8f135;
+      color: #1a1a1a;
+      cursor: pointer;
+    }
+
+    .role-next-btn.ready:hover {
+      background: #d4f548;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: #888;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+      border: none;
+      background: none;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+    }
+
+    .back-link:hover {
+      color: #1a1a1a;
+    }
+
+    .forgot-link {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      color: #666;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .forgot-link:hover {
+      color: #1a1a1a;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 1.5rem 0;
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    .error-msg {
+      background: #fee;
+      border: 1px solid #fcc;
+      color: #c00;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .success-msg {
+      background: #efe;
+      border: 1px solid #cfc;
+      color: #060;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 1rem;
+      color: #666;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 1rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .auth-card {
+        padding: 1.5rem;
+        border-radius: 10px;
+      }
+
+      /* Prevent iOS zoom on inputs */
+      input {
+        font-size: 16px !important;
+      }
+
+      .role-option {
+        padding: 0.875rem 1rem;
+      }
+
+      .role-option-icon {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Very small (380px and below) */
+    @media (max-width: 380px) {
+      body {
+        padding: 0.75rem;
+        padding-top: 1.25rem;
+      }
+
+      .logo {
+        font-size: 1.35rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .auth-card {
+        padding: 1.25rem;
+      }
+
+      .tab {
+        font-size: 0.9rem;
+        padding: 0.6rem;
+      }
+
+      .role-option {
+        padding: 0.75rem;
+        gap: 0.75rem;
+      }
+    }
+
+    .auth-card {
+      visibility: hidden;
+    }
+
+    .auth-checking {
+      text-align: center;
+      padding: 2rem 0;
+      color: #999;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .auth-spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid #e5e5e5;
+      border-top-color: #c8f135;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <a href="index.html" class="logo">Cebu<span>Internships</span></a>
+
+    <div class="auth-checking" id="auth-checking">
+      <div class="auth-spinner"></div>
+      <span>Checking session...</span>
+    </div>
+
+    <div class="auth-card" id="auth-card">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('login')">Sign In</button>
+        <button class="tab" onclick="showTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Login Tab -->
+      <div id="login-tab" class="tab-content active">
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <div id="login-success" class="success-msg" style="display:none"></div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="your@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="login-btn">Sign In</button>
+          <div class="loading" id="login-loading">Signing in...</div>
+        </form>
+
+        <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+        <div style="margin-top:0.6rem;text-align:center;">
+          <a href="admin-login.html" style="font-size:0.76rem;color:#8a8a8a;text-decoration:none;font-weight:600;">Admin
+            Login</a>
+        </div>
+      </div>
+
+      <!-- Signup Tab -->
+      <div id="signup-tab" class="tab-content">
+        <div id="signup-error" class="error-msg" style="display:none"></div>
+        <div id="signup-success" class="success-msg" style="display:none"></div>
+
+        <!-- Step 1: Role Selection -->
+        <div class="role-step show" id="role-step">
+          <div class="role-step-title">I want to join as...</div>
+          <div class="role-options">
+            <div class="role-option" id="role-student" onclick="selectRole('student')">
+              <span class="role-option-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"
+                    fill="currentColor" />
+                </svg>
+              </span>
+              <div class="role-option-info">
+                <div class="role-option-title">Intern Seeker</div>
+                <div class="role-option-desc">I'm a student looking for OJT / internship</div>
+              </div>
+              <div class="role-check" id="check-student">✓</div>
+            </div>
+            <div class="role-option" id="role-employer" onclick="selectRole('employer')">
+              <span class="role-option-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M13 3V21H21V3M17 7H19V9H17M17 11H19V13H17M17 15H19V17H17M3 13H11V21H3M7 15H9V17H7V15M9 3H11V11H3V3M5 5V9H9V5H5Z"
+                    fill="currentColor" />
+                </svg>
+              </span>
+              <div class="role-option-info">
+                <div class="role-option-title">Employer</div>
+                <div class="role-option-desc">I'm a company hiring interns / OJT trainees</div>
+              </div>
+              <div class="role-check" id="check-employer">✓</div>
+            </div>
+          </div>
+          <button class="role-next-btn" id="role-next-btn" onclick="proceedToSignupForm()">Continue →</button>
+        </div>
+
+        <!-- Step 2: Signup Form -->
+        <div id="signup-form-step" style="display:none">
+          <button class="back-link" onclick="backToRoleSelect()">← Back</button>
+          <div id="selected-role-badge" style="margin-bottom:1.25rem;text-align:center"></div>
+
+          <form id="signup-form" onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" required placeholder="Juan Dela Cruz" />
+            </div>
+
+            <!-- Employer-only: company name -->
+            <div class="form-group" id="company-name-group" style="display:none">
+              <label for="signup-company">Company Name</label>
+              <input type="text" id="signup-company" placeholder="e.g. Atlas Mining Corporation" />
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" required placeholder="your@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" required placeholder="••••••••" minlength="6" />
+            </div>
+
+            <p style="color: #666; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">You'll complete your
+              profile details after creating your account.</p>
+
+            <button type="submit" class="btn btn-primary" id="signup-btn">Create Account</button>
+            <div class="loading" id="signup-loading">Creating account...</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Authentication Script -->
+  <script type="module">
+    import { login, signUp, getUserProfile } from './supabase-auth.js';
+    import { getCurrentUser } from './supabase-auth.js';
+
+    // Check if user is already logged in
+    getCurrentUser().then(async user => {
+      const checker = document.getElementById('auth-checking');
+      const card = document.getElementById('auth-card');
+      if (user) {
+        const profile = await getUserProfile(user.id);
+        if (profile && profile.role === 'employer') {
+          window.location.href = 'employer-dashboard.html';
+        } else {
+          window.location.href = 'dashboard.html';
+        }
+      } else {
+        checker.style.display = 'none';
+        card.style.visibility = 'visible';
+      }
+    });
+
+    // ── Role Selection ──
+    let selectedRole = null;
+
+    window.selectRole = function (role) {
+      selectedRole = role;
+      document.getElementById('role-student').classList.toggle('selected', role === 'student');
+      document.getElementById('role-employer').classList.toggle('selected', role === 'employer');
+      document.getElementById('role-next-btn').classList.add('ready');
+    };
+
+    window.proceedToSignupForm = function () {
+      if (!selectedRole) return;
+      document.getElementById('role-step').classList.remove('show');
+      document.getElementById('signup-form-step').style.display = 'block';
+      // Show company name field for employers
+      document.getElementById('company-name-group').style.display = selectedRole === 'employer' ? 'block' : 'none';
+      // Badge
+      const badge = document.getElementById('selected-role-badge');
+      badge.innerHTML = selectedRole === 'employer'
+        ? '<span style="background:#1a1a1a;color:#c8f135;padding:0.3rem 1rem;border-radius:20px;font-size:0.78rem;font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M13 3V21H21V3M17 7H19V9H17M17 11H19V13H17M17 15H19V17H17M3 13H11V21H3M7 15H9V17H7V15M9 3H11V11H3V3M5 5V9H9V5H5Z" fill="currentColor"/></svg> Signing up as Employer</span>'
+        : '<span style="background:#f0fde0;color:#3a7a00;padding:0.3rem 1rem;border-radius:20px;font-size:0.78rem;font-weight:700;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" fill="currentColor"/></svg> Signing up as Intern Seeker</span>';
+    };
+
+    window.backToRoleSelect = function () {
+      document.getElementById('signup-form-step').style.display = 'none';
+      document.getElementById('role-step').classList.add('show');
+    };
+    // Tab switching
+    window.showTab = function (tabName) {
+      // Update tabs
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      if (tabName === 'login') {
+        document.querySelectorAll('.tab')[0].classList.add('active');
+        document.getElementById('login-tab').classList.add('active');
+      } else {
+        document.querySelectorAll('.tab')[1].classList.add('active');
+        document.getElementById('signup-tab').classList.add('active');
+      }
+    };
+
+    // Check URL for tab + role parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('tab') === 'signup') {
+      showTab('signup');
+      const roleParam = urlParams.get('role');
+      if (roleParam === 'student' || roleParam === 'employer') {
+        selectRole(roleParam);
+        proceedToSignupForm();
+      }
+    }
+
+    if (urlParams.get('reset') === 'success') {
+      showTab('login');
+      const successDiv = document.getElementById('login-success');
+      successDiv.textContent = 'Password updated successfully. You can sign in now.';
+      successDiv.style.display = 'block';
+    }
+
+    // Handle Login
+    window.handleLogin = async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-btn');
+      const loading = document.getElementById('login-loading');
+      const errorDiv = document.getElementById('login-error');
+      const successDiv = document.getElementById('login-success');
+
+      // Hide messages
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+
+      // Show loading
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      loading.classList.add('show');
+
+      try {
+        const result = await login(email, password);
+
+        if (result.success) {
+          // Replace card content with clean redirecting screen
+          document.getElementById('auth-card').innerHTML = `
+          <div style="text-align:center;padding:2rem 1rem;">
+            <div style="width:48px;height:48px;border:3px solid #e5e5e5;border-top-color:#c8f135;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1.25rem;"></div>
+            <p style="font-weight:700;font-size:1.05rem;color:#1a1a1a;margin-bottom:0.35rem;">Login successful!</p>
+            <p style="color:#888;font-size:0.88rem;">Redirecting you now...</p>
+          </div>
+        `;
+          // Role-based redirect
+          const user = await getCurrentUser();
+          const profile = await getUserProfile(user.id);
+          const dest = (profile && profile.role === 'employer') ? 'employer-dashboard.html' : 'dashboard.html';
+          setTimeout(() => { window.location.href = dest; }, 800);
+        } else {
+          errorDiv.textContent = result.error || 'Login failed. Please check your credentials.';
+          errorDiv.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign In';
+          loading.classList.remove('show');
+        }
+      } catch (error) {
+        errorDiv.textContent = 'An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+        loading.classList.remove('show');
+      }
+    };
+
+    // Handle Signup
+    window.handleSignup = async function (e) {
+      e.preventDefault();
+
+      // Only collect minimal data at signup
+      const userData = {
+        fullName: document.getElementById('signup-name').value,
+        role: selectedRole || 'student',
+        companyName: selectedRole === 'employer' ? document.getElementById('signup-company').value : '',
+        studentId: '',
+        university: '',
+        course: '',
+        year: 0,
+        contact: '',
+        skills: [],
+        interests: ''
+      };
+
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const btn = document.getElementById('signup-btn');
+      const loading = document.getElementById('signup-loading');
+      const errorDiv = document.getElementById('signup-error');
+      const successDiv = document.getElementById('signup-success');
+
+      // Hide messages
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+
+      // Show loading
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+      loading.classList.add('show');
+
+      try {
+        const result = await signUp(email, password, userData);
+
+        if (result.success) {
+          successDiv.textContent = 'Account created! Setting up your profile...';
+          successDiv.style.display = 'block';
+          setTimeout(() => {
+            if (selectedRole === 'employer') {
+              window.location.href = 'employer-profile.html?onboarding=true';
+            } else {
+              window.location.href = 'profile.html?onboarding=true';
+            }
+          }, 1500);
+        } else {
+          errorDiv.textContent = result.error || 'Signup failed. Please try again.';
+          errorDiv.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Create Account';
+          loading.classList.remove('show');
+        }
+      } catch (error) {
+        errorDiv.textContent = 'An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+        loading.classList.remove('show');
+      }
+    };
+
+  </script>
+
+</body>
+
+</html>
